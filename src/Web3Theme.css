@@ -1,0 +1,732 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+    --primary-color: #80DFFF; /* Soft Cyan */
+    --secondary-color: #BF80FF; /* Soft Purple */
+    --accent-color: #80FFBF; /* Soft Green */
+    --watery-dark-bg: #0A192F; /* Deep watery blue-black */
+    --watery-dark-bg-light: #172A45; /* Lighter shade of watery dark */
+    --text-light: #E0E6F1; /* Light grey-blue for main text */
+    --text-dark: #A0B0C0; /* Slightly darker grey-blue for secondary text */
+    --gradient-start: #0A192F;
+    --gradient-end: #172A45;
+}
+
+body, html, #root, .d-flex.flex-column.min-vh-100 {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    font-family: 'Oxanium', sans-serif;
+    background-color: var(--watery-dark-bg);
+    color: var(--text-light);
+    overflow-x: hidden;
+    line-height: 1.7; /* Improved line height for readability */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Mono', monospace;
+    color: var(--primary-color);
+    text-shadow: 0 0 5px rgba(128, 223, 255, 0.4); /* Softer, more integrated shadow */
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.05em; /* Slight letter spacing for headings */
+}
+
+h1 {
+    font-size: 3.5rem;
+}
+
+h2 {
+    font-size: 2.5rem;
+}
+
+h3 {
+    font-size: 1.8rem;
+}
+
+p {
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+}
+
+/* Global Section Styling */
+section {
+    background: linear-gradient(135deg, var(--gradient-start), var(--watery-dark-bg-light)); /* Smooth gradient background */
+    margin-bottom: 3rem;
+    border-radius: 12px;
+    padding: 4rem 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* More professional shadow */
+    border: 1px solid rgba(128, 223, 255, 0.1);
+}
+
+section h2 {
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 3.5rem;
+    font-size: 2.8rem;
+}
+
+/* Navbar */
+.web3-navbar {
+    background-color: rgba(10, 25, 47, 0.95) !important; /* More opaque, watery dark */
+    backdrop-filter: blur(10px); /* Increased blur */
+    border-bottom: 1px solid rgba(128, 223, 255, 0.2); /* Subtle border */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Professional shadow */
+    padding: 0.8rem 0;
+}
+
+.web3-navbar-brand {
+    color: var(--primary-color) !important;
+    font-size: 1.8rem;
+    text-shadow: 0 0 8px rgba(128, 223, 255, 0.6);
+    transition: all 0.3s ease-in-out;
+}
+
+.web3-navbar-brand:hover {
+    color: var(--accent-color) !important;
+    text-shadow: 0 0 12px rgba(128, 255, 191, 0.8);
+    transform: scale(1.03);
+}
+
+.web3-nav-link {
+    color: var(--text-light) !important;
+    font-size: 1.05rem;
+    margin: 0 12px;
+    position: relative;
+    transition: all 0.3s ease-in-out;
+    padding: 0.6rem 0;
+}
+
+.web3-nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--secondary-color);
+    box-shadow: 0 0 8px rgba(191, 128, 255, 0.6);
+    transition: width 0.3s ease-in-out;
+}
+
+.web3-nav-link:hover {
+    color: var(--secondary-color) !important;
+    text-shadow: 0 0 8px rgba(191, 128, 255, 0.6);
+}
+
+.web3-nav-link:hover::after {
+    width: 100%;
+}
+
+/* Header (Hero Section) */
+.web3-header {
+    background: linear-gradient(135deg, var(--watery-dark-bg), var(--watery-dark-bg-light));
+    background-size: 200% 200%;
+    animation: gradientShift 20s ease infinite; /* Slower, smoother animation */
+    padding: 150px 0 100px; /* Generous padding */
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(128, 223, 255, 0.1);
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.web3-header h1 {
+    font-size: 4rem; /* Larger, more impactful */
+    line-height: 1.2;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px rgba(128, 223, 255, 0.7), 0 0 20px rgba(128, 223, 255, 0.4);
+}
+
+.web3-header p {
+    color: var(--text-light);
+    font-size: 1.2rem;
+    max-width: 800px; /* Constrain width for readability */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn-web3-primary {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: var(--watery-dark-bg);
+    border: none;
+    padding: 14px 30px;
+    font-family: 'Space Mono', monospace;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.4s ease-in-out;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+    letter-spacing: 0.05em;
+}
+
+.btn-web3-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: all 0.6s ease-in-out;
+    z-index: -1;
+}
+
+.btn-web3-primary:hover {
+    color: var(--text-light);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 25px var(--primary-color);
+    transform: translateY(-3px) scale(1.02);
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+}
+
+.btn-web3-primary:hover::before {
+    left: 100%;
+}
+
+.btn-web3-secondary {
+    background: transparent;
+    color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    padding: 14px 30px;
+    font-family: 'Space Mono', monospace;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    transition: all 0.4s ease-in-out;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    letter-spacing: 0.05em;
+}
+
+.btn-web3-secondary:hover {
+    background: var(--accent-color);
+    color: var(--watery-dark-bg);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 25px var(--accent-color);
+    transform: translateY(-3px) scale(1.02);
+}
+
+/* Features Section */
+.feature-card {
+    background-color: var(--watery-dark-bg-light);
+    border: 1px solid rgba(128, 223, 255, 0.15);
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    height: 100%; /* Ensure consistent height */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 15px var(--primary-color);
+}
+
+.feature-card .icon {
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(128, 255, 191, 0.6);
+}
+
+.feature-card h3 {
+    color: var(--secondary-color);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: var(--text-dark);
+    font-size: 1rem;
+}
+
+/* How It Works Section */
+.how-it-works-step {
+    background-color: var(--watery-dark-bg-light);
+    border: 1px solid rgba(191, 128, 255, 0.15);
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.how-it-works-step:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 15px var(--secondary-color);
+}
+
+.how-it-works-step .step-number {
+    font-size: 4rem;
+    color: var(--primary-color);
+    text-shadow: 0 0 12px rgba(128, 223, 255, 0.7);
+    margin-bottom: 20px;
+}
+
+.how-it-works-step h3 {
+    color: var(--accent-color);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.how-it-works-step p {
+    color: var(--text-dark);
+    font-size: 1rem;
+}
+
+/* FAQ Section */
+.accordion-item {
+    background-color: var(--watery-dark-bg-light) !important;
+    border: 1px solid rgba(128, 223, 255, 0.15) !important;
+    margin-bottom: 1rem;
+    border-radius: 10px !important;
+    overflow: hidden;
+}
+
+.accordion-button {
+    background-color: var(--watery-dark-bg-light) !important;
+    color: var(--primary-color) !important;
+    font-family: 'Space Mono', monospace;
+    font-size: 1.1rem;
+    text-shadow: 0 0 5px rgba(128, 223, 255, 0.4);
+    border-bottom: 1px solid rgba(128, 223, 255, 0.1) !important;
+    transition: all 0.3s ease-in-out;
+    padding: 1.2rem 1.5rem;
+}
+
+.accordion-button:not(.collapsed) {
+    color: var(--accent-color) !important;
+    background-color: var(--watery-dark-bg) !important;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+    text-shadow: 0 0 8px rgba(128, 255, 191, 0.6);
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.25rem rgba(128, 223, 255, 0.25); /* More prominent focus */
+}
+
+.accordion-body {
+    color: var(--text-dark);
+    background-color: var(--watery-dark-bg);
+    border-top: 1px solid rgba(128, 223, 255, 0.1);
+    padding: 1.5rem;
+    font-size: 1rem;
+}
+
+/* Contact Section */
+.contact-section {
+    background: linear-gradient(135deg, var(--watery-dark-bg-light), var(--watery-dark-bg));
+    background-size: 200% 200%;
+    animation: gradientShift 20s ease infinite reverse;
+    padding: 5rem 0;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(191, 128, 255, 0.1);
+}
+
+.contact-section .bg-light.rounded-3 {
+    background-color: var(--watery-dark-bg) !important;
+    border: 1px solid rgba(128, 223, 255, 0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    padding: 3rem !important;
+}
+
+.contact-section .feature { /* Reusing feature class for icon */
+    background: var(--secondary-color);
+    box-shadow: 0 0 15px rgba(191, 128, 255, 0.6);
+    font-size: 3rem;
+    width: 80px;
+    height: 80px;
+    line-height: 80px;
+    margin: 0 auto 25px;
+    border-radius: 50%; /* Circular icon */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-section h2 {
+    color: var(--primary-color);
+    text-shadow: 0 0 5px rgba(128, 223, 255, 0.4);
+}
+
+.contact-section p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+.contact-email {
+    color: var(--accent-color) !important;
+    font-size: 1.3rem;
+    text-shadow: 0 0 8px rgba(128, 255, 191, 0.6);
+    transition: all 0.3s ease-in-out;
+}
+
+.contact-email:hover {
+    color: var(--primary-color) !important;
+    text-shadow: 0 0 12px rgba(128, 223, 255, 0.8);
+}
+
+/* Privacy Policy & Terms of Service */
+.container.px-5.my-5 {
+    background-color: var(--watery-dark-bg-light);
+    border-radius: 12px;
+    padding: 3rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    margin-top: 3rem !important;
+    margin-bottom: 3rem !important;
+    border: 1px solid rgba(128, 223, 255, 0.1);
+}
+
+.container.px-5.my-5 h1 {
+    color: var(--secondary-color);
+    text-shadow: 0 0 8px rgba(191, 128, 255, 0.6);
+    margin-bottom: 2rem;
+    font-size: 3rem;
+}
+
+.container.px-5.my-5 h2 {
+    color: var(--primary-color);
+    text-shadow: 0 0 5px rgba(128, 223, 255, 0.4);
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+.container.px-5.my-5 p, .container.px-5.my-5 li {
+    color: var(--text-dark);
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.container.px-5.my-5 a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.container.px-5.my-5 a:hover {
+    text-decoration: underline;
+    color: var(--primary-color);
+}
+
+/* Footer */
+footer {
+    background-color: var(--watery-dark-bg) !important;
+    border-top: 1px solid rgba(191, 128, 255, 0.2);
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.3);
+    padding: 1.5rem 0;
+}
+
+footer .small.m-0.text-white {
+    color: var(--text-dark) !important;
+    font-size: 0.9rem;
+}
+
+footer .link-light.small {
+    color: var(--primary-color) !important;
+    transition: all 0.3s ease-in-out;
+    font-size: 0.9rem;
+}
+
+footer .link-light.small:hover {
+    color: var(--accent-color) !important;
+    text-shadow: 0 0 5px rgba(128, 255, 191, 0.6);
+}
+
+/* Utility classes for icons */
+.feature.bg-primary.bg-gradient.text-white.rounded-3.mb-3 {
+    background: linear-gradient(45deg, var(--primary-color), var(--accent-color)) !important;
+    box-shadow: 0 0 15px rgba(128, 223, 255, 0.6);
+    color: var(--watery-dark-bg) !important;
+    width: 70px;
+    height: 70px;
+    line-height: 70px;
+    font-size: 2.5rem;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feature.bg-primary.bg-gradient.text-white.rounded-3.mb-3 i {
+    color: var(--watery-dark-bg) !important;
+}
+
+/* Specific text color overrides */
+#how-it-works .text-center .lead.fw-normal.text-muted.mb-0,
+#contact .bg-light.rounded-3 .text-center .lead.fw-normal.text-muted.mb-0,
+.how-it-works-step p.text-muted {
+    color: var(--text-light) !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    h1 {
+        font-size: 3rem;
+    }
+    h2 {
+        font-size: 2.2rem;
+    }
+    section h2 {
+        font-size: 2.4rem;
+    }
+    .web3-header h1 {
+        font-size: 3.5rem;
+    }
+    .web3-header p {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 992px) {
+    h1 {
+        font-size: 2.8rem;
+    }
+    h2 {
+        font-size: 2rem;
+    }
+    h3 {
+        font-size: 1.6rem;
+    }
+    p {
+        font-size: 1rem;
+    }
+    .web3-navbar-brand {
+        font-size: 1.6rem;
+    }
+    .web3-nav-link {
+        font-size: 1rem;
+        margin: 0 8px;
+    }
+    .web3-header {
+        padding: 120px 0 80px;
+    }
+    .web3-header h1 {
+        font-size: 3rem;
+    }
+    .web3-header p {
+        font-size: 1rem;
+    }
+    .btn-web3-primary, .btn-web3-secondary {
+        font-size: 1.05rem;
+        padding: 12px 25px;
+    }
+    section {
+        padding: 3rem 0;
+        margin-bottom: 2.5rem;
+    }
+    section h2 {
+        font-size: 2rem;
+        margin-bottom: 3rem;
+    }
+    .feature-card, .how-it-works-step {
+        padding: 25px;
+        margin-bottom: 1.5rem; /* Add margin for vertical spacing */
+    }
+    .feature-card .icon, .contact-section .feature {
+        font-size: 2.5rem;
+        width: 70px;
+        height: 70px;
+        line-height: 70px;
+    }
+    .how-it-works-step .step-number {
+        font-size: 3.5rem;
+    }
+    .accordion-button {
+        font-size: 1rem;
+        padding: 1rem 1.2rem;
+    }
+    .accordion-body {
+        padding: 1.2rem;
+    }
+    .contact-section .feature {
+        font-size: 2.5rem;
+        width: 70px;
+        height: 70px;
+        line-height: 70px;
+    }
+    .contact-email {
+        font-size: 1.2rem;
+    }
+    .container.px-5.my-5 {
+        padding: 2.5rem;
+        margin-top: 2.5rem !important;
+        margin-bottom: 2.5rem !important;
+    }
+    .container.px-5.my-5 h1 {
+        font-size: 2.5rem;
+    }
+    .container.px-5.my-5 h2 {
+        font-size: 1.8rem;
+    }
+    .container.px-5.my-5 p, .container.px-5.my-5 li {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .web3-navbar .navbar-toggler {
+        border-color: rgba(128, 223, 255, 0.3);
+    }
+    .web3-navbar .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28128, 223, 255, 0.7%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+    h1 {
+        font-size: 2.2rem;
+    }
+    h2 {
+        font-size: 1.8rem;
+    }
+    h3 {
+        font-size: 1.4rem;
+    }
+    p {
+        font-size: 0.95rem;
+    }
+    .web3-header {
+        padding: 100px 0 60px;
+    }
+    .web3-header h1 {
+        font-size: 2.5rem;
+    }
+    .web3-header p {
+        font-size: 0.95rem;
+    }
+    .btn-web3-primary, .btn-web3-secondary {
+        width: 100%;
+        margin-bottom: 15px;
+        font-size: 1rem;
+        padding: 10px 20px;
+    }
+    section {
+        padding: 2.5rem 0;
+        margin-bottom: 2rem;
+    }
+    section h2 {
+        font-size: 1.8rem;
+        margin-bottom: 2.5rem;
+    }
+    .feature-card, .how-it-works-step {
+        margin-bottom: 1.5rem;
+    }
+    .feature-card .icon, .contact-section .feature {
+        font-size: 2.2rem;
+        width: 60px;
+        height: 60px;
+        line-height: 60px;
+    }
+    .how-it-works-step .step-number {
+        font-size: 3rem;
+    }
+    .accordion-button {
+        font-size: 0.95rem;
+        padding: 0.8rem 1rem;
+    }
+    .accordion-body {
+        padding: 1rem;
+        font-size: 0.9rem;
+    }
+    .contact-section .feature {
+        font-size: 2.2rem;
+        width: 60px;
+        height: 60px;
+        line-height: 60px;
+    }
+    .contact-email {
+        font-size: 1.1rem;
+    }
+    .container.px-5.my-5 {
+        padding: 2rem;
+        margin-top: 2rem !important;
+        margin-bottom: 2rem !important;
+    }
+    .container.px-5.my-5 h1 {
+        font-size: 2.2rem;
+    }
+    .container.px-5.my-5 h2 {
+        font-size: 1.6rem;
+    }
+    footer .small.m-0.text-white, footer .link-light.small {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 576px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+    h2 {
+        font-size: 1.5rem;
+    }
+    h3 {
+        font-size: 1.2rem;
+    }
+    p {
+        font-size: 0.9rem;
+    }
+    .web3-header h1 {
+        font-size: 2rem;
+    }
+    .web3-header p {
+        font-size: 0.9rem;
+    }
+    .btn-web3-primary, .btn-web3-secondary {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+    section h2 {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    .feature-card .icon, .contact-section .feature {
+        font-size: 2rem;
+        width: 50px;
+        height: 50px;
+        line-height: 50px;
+    }
+    .how-it-works-step .step-number {
+        font-size: 2.5rem;
+    }
+    .accordion-button {
+        font-size: 0.9rem;
+        padding: 0.7rem 0.8rem;
+    }
+    .accordion-body {
+        padding: 0.8rem;
+        font-size: 0.85rem;
+    }
+    .contact-section .feature {
+        font-size: 2rem;
+        width: 50px;
+        height: 50px;
+        line-height: 50px;
+    }
+    .contact-email {
+        font-size: 1rem;
+    }
+    .container.px-5.my-5 h1 {
+        font-size: 1.8rem;
+    }
+    .container.px-5.my-5 h2 {
+        font-size: 1.4rem;
+    }
+}
