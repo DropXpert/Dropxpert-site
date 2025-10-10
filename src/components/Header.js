@@ -1,21 +1,94 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const Header = () => {
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [typedText, setTypedText] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const phrases = useRef([
+    'AI-powered engagement',
+    'Targeted lead generation',
+    'Automated audience growth',
+    'Smart, context-aware replies'
+  ]);
+
+  // Typed text effect (no external lib)
+  useEffect(() => {
+    const current = phrases.current[phraseIndex % phrases.current.length];
+    const speed = deleting ? 40 : 70;
+    const timer = setTimeout(() => {
+      if (!deleting) {
+        setTypedText(current.slice(0, typedText.length + 1));
+        if (typedText.length + 1 === current.length) {
+          setTimeout(() => setDeleting(true), 1000);
+        }
+      } else {
+        setTypedText(current.slice(0, typedText.length - 1));
+        if (typedText.length === 0) {
+          setDeleting(false);
+          setPhraseIndex((i) => (i + 1) % phrases.current.length);
+        }
+      }
+    }, speed);
+    return () => clearTimeout(timer);
+  }, [typedText, deleting, phraseIndex]);
+
+  // tsParticles background via CDN (global window.tsParticles)
+  useEffect(() => {
+    const initParticles = async () => {
+      try {
+        if (window.tsParticles && !document.getElementById('tsparticles-canvas')) {
+          await window.tsParticles.load({
+            id: 'tsparticles',
+            options: {
+              background: { color: 'transparent' },
+              fpsLimit: 60,
+              particles: {
+                number: { value: 60, density: { enable: true, area: 800 } },
+                color: { value: ['#80DFFF', '#BF80FF', '#80FFBF'] },
+                links: { enable: true, color: '#80DFFF', opacity: 0.2, width: 1 },
+                move: { enable: true, speed: 1, outModes: { default: 'out' } },
+                opacity: { value: 0.5 },
+                size: { value: { min: 1, max: 3 } },
+                shape: { type: 'circle' }
+              },
+              interactivity: {
+                events: { onHover: { enable: true, mode: 'repulse' }, resize: true },
+                modes: { repulse: { distance: 100, duration: 0.4 } }
+              },
+              detectRetina: true
+            }
+          });
+        }
+      } catch (e) {
+        // Fail silently if CDN not yet loaded
+      }
+    };
+    initParticles();
+  }, []);
+
   return (
-    <header className="web3-header py-5">
-      <div className="container px-5">
+    <header className="web3-header py-5 position-relative">
+      {/* Particles container (absolute background) */}
+      <div id="tsparticles" className="particles-bg" aria-hidden="true" />
+
+      <div className="container px-5 position-relative">
         <div className="row gx-5 align-items-center justify-content-center">
           <div className="col-12 text-center">
-            <div className="my-5">
-              <h1 className="display-5 fw-bolder mb-2">Automate Your Twitter Workflow with X Bot DropXpert</h1>
+            <div className="my-5 hero-content revealable" data-animate="fade-up">
+              <h1 className="display-5 fw-bolder mb-3">Automate Your Twitter Workflow with X Bot DropXpert</h1>
               <p className="lead fw-normal mb-4">Supercharge your Twitter presence with AI-powered engagement, targeted lead generation, and automated audience growth. Stop the manual grind and start building meaningful connections.</p>
+
+              <div className="typed-line mb-4">
+                <span className="typed-text">{typedText}</span>
+                <span className="typed-cursor">|</span>
+              </div>
+
               <div className="d-grid gap-3 d-sm-flex justify-content-sm-center">
-                <a className="btn btn-web3-primary btn-lg px-4 me-sm-3" href="#features">Learn More</a>
-                <a className="btn btn-web3-secondary btn-lg px-4" href="https://chrome.google.com/webstore">Install for Chrome</a>
+                <a className="btn btn-web3-primary btn-lg px-4 me-sm-3" href="#features">Explore Features</a>
+                <a className="btn btn-web3-secondary btn-lg px-4" href="https://chrome.google.com/webstore" target="_blank" rel="noreferrer">Install for Chrome</a>
               </div>
             </div>
           </div>
-          
         </div>
       </div>
     </header>

@@ -4,7 +4,7 @@ const Contact = () => {
   return (
     <section className="py-5 contact-section" id="contact">
       <div className="container px-5">
-        <div className="bg-light rounded-3 py-5 px-4 px-md-5 mb-5">
+        <div className="bg-light rounded-3 py-5 px-4 px-md-5 mb-5 revealable" data-animate="fade-up">
           <div className="text-center mb-5">
             <div className="feature"><i className="bi bi-envelope"></i></div>
             <h2 className="fw-bolder">Get in touch</h2>
