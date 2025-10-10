@@ -815,16 +815,18 @@ footer a.link-light.small:hover {
     pointer-events: none;
     z-index: 9999;
     will-change: transform;
+    left: 0; top: 0;
 }
 .cursor-dot {
-    width: 6px; height: 6px; border-radius: 50%;
+    width: 8px; height: 8px; border-radius: 50%;
     background: var(--accent-color);
     transform: translate(-50%, -50%);
 }
 .cursor-ring {
-    width: 28px; height: 28px; border-radius: 50%;
+    width: 30px; height: 30px; border-radius: 50%;
     border: 2px solid rgba(95, 179, 207, 0.6);
     transform: translate(-50%, -50%);
+    transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
 }
 @media (hover: none) and (pointer: coarse) {
     .cursor-dot, .cursor-ring { display: none; }
@@ -844,6 +846,10 @@ footer a.link-light.small:hover {
     box-shadow: 0 4px 12px rgba(0,0,0,0.25) !important;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+/* Enforce uniform heights for X Bot cards */
+.feature-card, .how-it-works-step { min-height: 320px; display: flex; flex-direction: column; justify-content: space-between; }
+.project-card { min-height: 320px; }
+
 .project-card:hover,
 .feature-card:hover,
 .how-it-works-step:hover,
@@ -868,6 +874,8 @@ footer a.link-light.small:hover {
     padding: 6px 10px;
     margin-bottom: 10px;
 }
+/* Brand logo */
+.brand-logo { height: 28px; width: 28px; object-fit: contain; filter: drop-shadow(0 0 4px rgba(95,179,207,0.35)); }
 
 /* About & Services */
 .stats {

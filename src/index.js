@@ -63,8 +63,10 @@ mo.observe(document.body, { childList: true, subtree: true });
     dotY = lerp(dotY, mouseY, 0.35);
     ringX = lerp(ringX, mouseX, 0.15);
     ringY = lerp(ringY, mouseY, 0.15);
-    dot.style.transform = `translate(${dotX}px, ${dotY}px)`;
-    ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
+    dot.style.left = dotX + 'px';
+    dot.style.top = dotY + 'px';
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
     requestAnimationFrame(raf);
   }
   requestAnimationFrame(raf);
