@@ -24,7 +24,7 @@ const Projects = () => {
         </div>
         <div className="row gx-5 row-cols-1 row-cols-md-2 row-cols-lg-3">
           {/* X Bot Project */}
-          <div className="col mb-5">
+          <div className="col mb-5 revealable" data-animate="fade-up">
             <div className="project-card h-100">
               <div className="project-badge">Featured</div>
               <div className="icon"><i className="bi bi-twitter-x"></i></div>
@@ -34,37 +34,30 @@ const Projects = () => {
               <div className="d-flex flex-wrap gap-2">
                 <a className="btn btn-web3-primary btn-sm" href="/xbot">View</a>
                 <a className="btn btn-web3-secondary btn-sm" href="https://chromewebstore.google.com/detail/x-bot-dropxpert/pedcbglgoilbgkndbmooahkpiplfgcad" target="_blank" rel="noreferrer"><i className="bi bi-box-arrow-up-right me-1"></i>Chrome Web Store</a>
-                <a className="btn btn-web3-secondary btn-sm" href="https://github.com/DropXpert" target="_blank" rel="noreferrer"><i className="bi bi-github me-1"></i>GitHub</a>
-                <a className="btn btn-web3-secondary btn-sm" href="https://x.com/dropxpert5" target="_blank" rel="noreferrer"><i className="bi bi-twitter-x me-1"></i>X</a>
-                <a className="btn btn-web3-secondary btn-sm" href="https://t.me/DropXpert5" target="_blank" rel="noreferrer"><i className="bi bi-telegram me-1"></i>Telegram Channel</a>
-                <a className="btn btn-web3-secondary btn-sm" href="https://t.me/faiziweb3" target="_blank" rel="noreferrer"><i className="bi bi-telegram me-1"></i>Telegram (Faizi)</a>
               </div>
             </div>
           </div>
 
-          {/* Placeholder Project 1 */}
-          <div className="col mb-5">
+          {/* GitHub Profile */}
+          <div className="col mb-5 revealable" data-animate="fade-up" style={{ transitionDelay: '120ms' }}>
+            <div className="project-card h-100">
+              <div className="icon"><i className="bi bi-github"></i></div>
+              <h3 className="h5">GitHub Profile</h3>
+              <p className="mb-3">Explore my repositories, code samples, and experiments across AI and automation.</p>
+              <div className="mb-3 small text-uppercase text-muted">Code • Repos • Open Source</div>
+              <div className="d-flex gap-2">
+                <a className="btn btn-web3-primary btn-sm" href="https://github.com/DropXpert" target="_blank" rel="noreferrer">View GitHub</a>
+              </div>
+            </div>
+          </div>
+
+          {/* More projects soon */}
+          <div className="col mb-5 revealable" data-animate="fade-up" style={{ transitionDelay: '240ms' }}>
             <div className="project-card h-100">
               <div className="icon"><i className="bi bi-stars"></i></div>
-              <h3 className="h5">Coming Soon</h3>
-              <p className="mb-3">A new experiment blending AI assistance with a sleek Web3 UX. Stay tuned.</p>
-              <div className="mb-3 small text-uppercase text-muted">AI • Web • UX</div>
-              <div className="d-flex gap-2">
-                <a className="btn btn-web3-secondary btn-sm" href="#">Preview</a>
-              </div>
-            </div>
-          </div>
-
-          {/* Placeholder Project 2 */}
-          <div className="col mb-5">
-            <div className="project-card h-100">
-              <div className="icon"><i className="bi bi-collection"></i></div>
-              <h3 className="h5">Portfolio Toolkit</h3>
-              <p className="mb-3">Reusable components and effects I use across projects: neon glows, particles, and tilting cards.</p>
-              <div className="mb-3 small text-uppercase text-muted">Components • Design • Effects</div>
-              <div className="d-flex gap-2">
-                <a className="btn btn-web3-secondary btn-sm" href="#projects">Read More</a>
-              </div>
+              <h3 className="h5">More projects soon</h3>
+              <p className="mb-3">New AI and automation tools for Web3 are in progress. Check back for updates.</p>
+              <div className="mb-3 small text-uppercase text-muted">Web3 • AI • Automation</div>
             </div>
           </div>
         </div>

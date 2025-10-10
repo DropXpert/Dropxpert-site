@@ -19,12 +19,9 @@ function App() {
 <ul className="navbar-nav ms-auto mb-2 mb-lg-0">
                 <li className="nav-item"><Link className="nav-link web3-nav-link" to="/">Home</Link></li>
                 <li className="nav-item"><a className="nav-link web3-nav-link" href="/#about">About</a></li>
-                <li className="nav-item"><a className="nav-link web3-nav-link" href="/#services">Services</a></li>
                 <li className="nav-item"><a className="nav-link web3-nav-link" href="/#projects">Projects</a></li>
                 <li className="nav-item"><a className="nav-link web3-nav-link" href="/#contact">Contact</a></li>
                 <li className="nav-item"><Link className="nav-link web3-nav-link" to="/xbot">X Bot</Link></li>
-                <li className="nav-item"><Link className="nav-link web3-nav-link" to="/privacy">Privacy</Link></li>
-                <li className="nav-item"><Link className="nav-link web3-nav-link" to="/terms">Terms</Link></li>
               </ul>
             </div>
           </div>

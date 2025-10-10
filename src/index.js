@@ -36,7 +36,38 @@ root.render(
   // Observe initial and future elements
   attach();
   const mo = new MutationObserver(() => attach());
-  mo.observe(document.body, { childList: true, subtree: true });
+mo.observe(document.body, { childList: true, subtree: true });
+})();
+
+// Cute mouse cursor follower (dot + ring)
+(function initCursorFollower() {
+  if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) return;
+  const dot = document.createElement('div');
+  const ring = document.createElement('div');
+  dot.className = 'cursor-dot';
+  ring.className = 'cursor-ring';
+  document.body.appendChild(dot);
+  document.body.appendChild(ring);
+
+  let mouseX = 0, mouseY = 0;
+  let dotX = 0, dotY = 0, ringX = 0, ringY = 0;
+
+  const lerp = (a, b, n) => (1 - n) * a + n * b;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX; mouseY = e.clientY;
+  });
+
+  function raf() {
+    dotX = lerp(dotX, mouseX, 0.35);
+    dotY = lerp(dotY, mouseY, 0.35);
+    ringX = lerp(ringX, mouseX, 0.15);
+    ringY = lerp(ringY, mouseY, 0.15);
+    dot.style.transform = `translate(${dotX}px, ${dotY}px)`;
+    ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
 })();
 
 // If you want to start measuring performance in your app, pass a function
