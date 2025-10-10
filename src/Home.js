@@ -1,17 +1,13 @@
 import React from 'react';
-import Header from './components/Header';
-import Features from './components/Features';
-import HowItWorks from './components/HowItWorks';
-import FAQ from './components/FAQ';
+import HomeHeader from './components/HomeHeader';
+import Projects from './components/Projects';
 import Contact from './components/Contact';
 
 const Home = () => {
   return (
     <>
-      <Header />
-      <Features />
-      <HowItWorks />
-      <FAQ />
+      <HomeHeader />
+      <Projects />
       <Contact />
     </>
   );
