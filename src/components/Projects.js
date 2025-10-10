@@ -31,8 +31,13 @@ const Projects = () => {
               <h3 className="h5">X Bot DropXpert</h3>
               <p className="mb-3">AI-powered automation for Twitter growth: targeted user scraping, smart engagement, and keyword-driven outreach.</p>
               <div className="mb-3 small text-uppercase text-muted">AI • Automation • Chrome Extension • Twitter</div>
-              <div className="d-flex gap-2">
+              <div className="d-flex flex-wrap gap-2">
                 <a className="btn btn-web3-primary btn-sm" href="/xbot">View</a>
+                <a className="btn btn-web3-secondary btn-sm" href="https://chromewebstore.google.com/detail/x-bot-dropxpert/pedcbglgoilbgkndbmooahkpiplfgcad" target="_blank" rel="noreferrer"><i className="bi bi-box-arrow-up-right me-1"></i>Chrome Web Store</a>
+                <a className="btn btn-web3-secondary btn-sm" href="https://github.com/DropXpert" target="_blank" rel="noreferrer"><i className="bi bi-github me-1"></i>GitHub</a>
+                <a className="btn btn-web3-secondary btn-sm" href="https://x.com/dropxpert5" target="_blank" rel="noreferrer"><i className="bi bi-twitter-x me-1"></i>X</a>
+                <a className="btn btn-web3-secondary btn-sm" href="https://t.me/DropXpert5" target="_blank" rel="noreferrer"><i className="bi bi-telegram me-1"></i>Telegram Channel</a>
+                <a className="btn btn-web3-secondary btn-sm" href="https://t.me/faiziweb3" target="_blank" rel="noreferrer"><i className="bi bi-telegram me-1"></i>Telegram (Faizi)</a>
               </div>
             </div>
           </div>

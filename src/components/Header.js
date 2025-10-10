@@ -85,7 +85,7 @@ number: { value: 35, density: { enable: true, area: 900 } },
 
               <div className="d-grid gap-3 d-sm-flex justify-content-sm-center">
                 <a className="btn btn-web3-primary btn-lg px-4 me-sm-3" href="#features">Explore Features</a>
-                <a className="btn btn-web3-secondary btn-lg px-4" href="https://chrome.google.com/webstore" target="_blank" rel="noreferrer">Install for Chrome</a>
+                <a className="btn btn-web3-secondary btn-lg px-4" href="https://chromewebstore.google.com/detail/x-bot-dropxpert/pedcbglgoilbgkndbmooahkpiplfgcad" target="_blank" rel="noreferrer">Chrome Web Store</a>
               </div>
             </div>
           </div>

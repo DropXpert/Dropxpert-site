@@ -759,7 +759,7 @@ footer .link-light.small:hover {
 .typed-line {
     font-family: 'Space Mono', monospace;
     color: var(--accent-color);
-    text-shadow: 0 0 8px rgba(128,255,191,0.6);
+    text-shadow: none;
     min-height: 1.6rem;
 }
 .typed-cursor {
@@ -770,6 +770,22 @@ footer .link-light.small:hover {
 }
 @keyframes blink {
     50% { opacity: 0; }
+}
+
+/* Contrast & readability */
+.text-muted { color: var(--text-dark) !important; }
+body .bg-light { background-color: var(--watery-dark-bg-light) !important; color: var(--text-light) !important; }
+a { color: var(--primary-color); text-decoration: none; }
+a:hover { color: var(--secondary-color); text-decoration: underline; }
+
+/* Unify container cards across sections */
+section > .container.px-5.my-5 {
+    background-color: var(--watery-dark-bg-light);
+    border: 1px solid rgba(128, 223, 255, 0.10);
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    padding-top: 3rem;
+    padding-bottom: 3rem;
 }
 
 /* Reveal animations */

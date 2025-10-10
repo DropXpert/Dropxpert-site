@@ -10,9 +10,10 @@ const Footer = () => {
             <div className="small m-0 text-white">Copyright &copy; DropXpert X Tool 2025</div>
           </div>
           <div className="col-auto d-flex align-items-center gap-3">
-            <a className="link-light small" href="https://x.com" target="_blank" rel="noreferrer" title="X / Twitter"><i className="bi bi-twitter-x"></i></a>
+            <a className="link-light small" href="https://x.com/dropxpert5" target="_blank" rel="noreferrer" title="X / Twitter"><i className="bi bi-twitter-x"></i></a>
             <a className="link-light small" href="https://github.com/DropXpert" target="_blank" rel="noreferrer" title="GitHub"><i className="bi bi-github"></i></a>
-            <a className="link-light small" href="#" title="Website"><i className="bi bi-globe"></i></a>
+            <a className="link-light small" href="https://t.me/DropXpert5" target="_blank" rel="noreferrer" title="Telegram Channel"><i className="bi bi-telegram"></i></a>
+            <a className="link-light small" href="https://t.me/faiziweb3" target="_blank" rel="noreferrer" title="Telegram (Faizi)"><i className="bi bi-telegram"></i></a>
             <span className="text-white mx-1">&middot;</span>
             <Link className="link-light small" to="/privacy">Privacy</Link>
             <span className="text-white mx-1">&middot;</span>

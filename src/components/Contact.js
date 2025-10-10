@@ -13,8 +13,11 @@ const Contact = () => {
           <div className="row gx-5 justify-content-center">
             <div className="col-lg-8 col-xl-6 text-center">
               <p className="lead">
-                Have questions, feedback, or need support? Contact us at:
+                Have questions, feedback, or need support? Reach out via:
                 <a href="mailto:dropxpert5@gmail.com" className="d-block mt-3 contact-email">dropxpert5@gmail.com</a>
+                <a href="https://t.me/DropXpert5" target="_blank" rel="noreferrer" className="d-block mt-2 contact-email">Telegram Channel</a>
+                <a href="https://t.me/faiziweb3" target="_blank" rel="noreferrer" className="d-block mt-1 contact-email">Telegram (Faizi)</a>
+                <a href="https://x.com/dropxpert5" target="_blank" rel="noreferrer" className="d-block mt-1 contact-email">X / Twitter</a>
               </p>
             </div>
           </div>
