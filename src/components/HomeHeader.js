@@ -4,11 +4,11 @@ const HomeHeader = () => {
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [typedText, setTypedText] = useState('');
   const [deleting, setDeleting] = useState(false);
-  const phrases = useRef([
-    'Full‑stack engineering',
-    'AI automations',
-    'Web3 tooling',
-    'Cloud‑native apps'
+const phrases = useRef([
+    'Web3 automation & AI',
+    'Automation tools for growth',
+    'Community & social management',
+    'Cloud‑native, production‑ready'
   ]);
 
   useEffect(() => {
@@ -42,10 +42,10 @@ const HomeHeader = () => {
               background: { color: 'transparent' },
               fpsLimit: 60,
               particles: {
-                number: { value: 45, density: { enable: true, area: 800 } },
-                color: { value: ['#80DFFF', '#BF80FF', '#80FFBF'] },
-                links: { enable: true, color: '#BF80FF', opacity: 0.18, width: 1 },
-                move: { enable: true, speed: 0.7, outModes: { default: 'out' } },
+number: { value: 30, density: { enable: true, area: 900 } },
+                color: { value: ['#5FB3CF', '#A38FDB', '#7BC4A0'] },
+                links: { enable: true, color: '#A38FDB', opacity: 0.1, width: 1 },
+                move: { enable: true, speed: 0.5, outModes: { default: 'out' } },
                 opacity: { value: 0.5 },
                 size: { value: { min: 1, max: 3 } },
                 shape: { type: 'circle' }
@@ -70,8 +70,8 @@ const HomeHeader = () => {
         <div className="row gx-5 align-items-center justify-content-center">
           <div className="col-12 text-center">
             <div className="my-5 hero-content revealable" data-animate="fade-up">
-              <h1 className="display-5 fw-bolder mb-3">DropXpert — Building slick, fast, modern apps</h1>
-              <p className="lead fw-normal mb-4">I craft products that blend AI, automation and Web3. Here are some things I’m working on.</p>
+<h1 className="display-5 fw-bolder mb-3">Faizi • DropXpert</h1>
+              <p className="lead fw-normal mb-4">Web3 specialist building AI and automation tools, managing communities, and helping projects grow professionally.</p>
               <div className="typed-line mb-4">
                 <span className="typed-text">{typedText}</span>
                 <span className="typed-cursor">|</span>

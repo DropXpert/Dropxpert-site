@@ -43,10 +43,10 @@ const Header = () => {
               background: { color: 'transparent' },
               fpsLimit: 60,
               particles: {
-                number: { value: 60, density: { enable: true, area: 800 } },
-                color: { value: ['#80DFFF', '#BF80FF', '#80FFBF'] },
-                links: { enable: true, color: '#80DFFF', opacity: 0.2, width: 1 },
-                move: { enable: true, speed: 1, outModes: { default: 'out' } },
+number: { value: 35, density: { enable: true, area: 900 } },
+                color: { value: ['#5FB3CF', '#A38FDB', '#7BC4A0'] },
+                links: { enable: true, color: '#5FB3CF', opacity: 0.12, width: 1 },
+                move: { enable: true, speed: 0.6, outModes: { default: 'out' } },
                 opacity: { value: 0.5 },
                 size: { value: { min: 1, max: 3 } },
                 shape: { type: 'circle' }

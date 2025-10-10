@@ -2,15 +2,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;700&family=Space+Mono:wght@400;700&display=swap');
 
 :root {
-    --primary-color: #80DFFF; /* Soft Cyan */
-    --secondary-color: #BF80FF; /* Soft Purple */
-    --accent-color: #80FFBF; /* Soft Green */
-    --watery-dark-bg: #0A192F; /* Deep watery blue-black */
-    --watery-dark-bg-light: #172A45; /* Lighter shade of watery dark */
-    --text-light: #E0E6F1; /* Light grey-blue for main text */
-    --text-dark: #A0B0C0; /* Slightly darker grey-blue for secondary text */
-    --gradient-start: #0A192F;
-    --gradient-end: #172A45;
+    --primary-color: #5FB3CF; /* Steel teal */
+    --secondary-color: #A38FDB; /* Soft purple */
+    --accent-color: #7BC4A0; /* Muted green */
+    --watery-dark-bg: #0E1420; /* Deep slate navy */
+    --watery-dark-bg-light: #151E2E; /* Slightly lighter slate */
+    --text-light: #E6EDF6; /* Gentle light text */
+    --text-dark: #9AA8B8; /* Muted secondary text */
+    --gradient-start: #0E1420;
+    --gradient-end: #151E2E;
 }
 
 body, html, #root, .d-flex.flex-column.min-vh-100 {
@@ -30,9 +30,9 @@ body, html, #root, .d-flex.flex-column.min-vh-100 {
 h1, h2, h3, h4, h5, h6 {
     font-family: 'Space Mono', monospace;
     color: var(--primary-color);
-    text-shadow: 0 0 5px rgba(128, 223, 255, 0.4); /* Softer, more integrated shadow */
-    margin-bottom: 1.2rem;
-    letter-spacing: 0.05em; /* Slight letter spacing for headings */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); /* Subtle depth */
+    margin-bottom: 1.1rem;
+    letter-spacing: 0.02em; /* Reduced spacing for professional look */
 }
 
 h1 {
@@ -55,12 +55,12 @@ p {
 
 /* Global Section Styling */
 section {
-    background: linear-gradient(135deg, var(--gradient-start), var(--watery-dark-bg-light)); /* Smooth gradient background */
+    background: linear-gradient(135deg, var(--gradient-start), var(--watery-dark-bg-light));
     margin-bottom: 3rem;
     border-radius: 12px;
     padding: 4rem 0;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* More professional shadow */
-    border: 1px solid rgba(128, 223, 255, 0.1);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(128, 223, 255, 0.08);
 }
 
 section h2 {
@@ -140,10 +140,10 @@ section h2 {
 }
 
 .web3-header h1 {
-    font-size: 4rem; /* Larger, more impactful */
+    font-size: 3.6rem; /* Slightly reduced for elegance */
     line-height: 1.2;
     color: var(--primary-color);
-    text-shadow: 0 0 10px rgba(128, 223, 255, 0.7), 0 0 20px rgba(128, 223, 255, 0.4);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
 .web3-header p {
@@ -158,17 +158,17 @@ section h2 {
     background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
     color: var(--watery-dark-bg);
     border: none;
-    padding: 14px 30px;
+    padding: 12px 26px;
     font-family: 'Space Mono', monospace;
-    font-size: 1.15rem;
-    text-transform: uppercase;
+    font-size: 1.05rem;
+    text-transform: none;
     position: relative;
     overflow: hidden;
     z-index: 1;
-    transition: all 0.4s ease-in-out;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
-    border-radius: 8px;
-    letter-spacing: 0.05em;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    letter-spacing: 0.02em;
 }
 
 .btn-web3-primary::before {
@@ -185,8 +185,8 @@ section h2 {
 
 .btn-web3-primary:hover {
     color: var(--text-light);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 25px var(--primary-color);
-    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
     background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
 }
 
@@ -198,21 +198,21 @@ section h2 {
     background: transparent;
     color: var(--accent-color);
     border: 1px solid var(--accent-color);
-    padding: 14px 30px;
+    padding: 12px 26px;
     font-family: 'Space Mono', monospace;
-    font-size: 1.15rem;
-    text-transform: uppercase;
-    transition: all 0.4s ease-in-out;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-    border-radius: 8px;
-    letter-spacing: 0.05em;
+    font-size: 1.05rem;
+    text-transform: none;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    letter-spacing: 0.02em;
 }
 
 .btn-web3-secondary:hover {
     background: var(--accent-color);
     color: var(--watery-dark-bg);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 25px var(--accent-color);
-    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    transform: translateY(-2px);
 }
 
 /* Features Section */
@@ -822,4 +822,18 @@ footer a.link-light.small:hover {
     border-radius: 999px;
     padding: 6px 10px;
     margin-bottom: 10px;
+}
+
+/* About & Services */
+.stats {
+    background-color: rgba(21, 30, 46, 0.65);
+    border: 1px solid rgba(128, 223, 255, 0.08);
+}
+.service-card {
+    background-color: var(--watery-dark-bg-light);
+    border: 1px solid rgba(128, 223, 255, 0.12);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.service-card .display-6 {
+    color: var(--secondary-color);
 }
