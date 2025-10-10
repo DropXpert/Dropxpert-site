@@ -810,28 +810,9 @@ footer a.link-light.small:hover {
     transform: translateY(-2px);
 }
 
-/* Cursor follow */
-.cursor-dot, .cursor-ring {
-    position: fixed;
-    pointer-events: none;
-    z-index: 9999;
-    will-change: transform;
-    left: 0; top: 0;
-}
-.cursor-dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--accent-color);
-    transform: translate(-50%, -50%);
-}
-.cursor-ring {
-    width: 30px; height: 30px; border-radius: 50%;
-    border: 2px solid rgba(95, 179, 207, 0.6);
-    transform: translate(-50%, -50%);
-    transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
-}
-@media (hover: none) and (pointer: coarse) {
-    .cursor-dot, .cursor-ring, .cursor-pet { display: none; }
-}
+/* Cursor follow - disabled (paw only) */
+.cursor-dot, .cursor-ring { display: none !important; }
+@media (hover: none) and (pointer: coarse) { .cursor-pet { display: none; } }
 
 /* Cursor pet (emoji) */
 .cursor-pet { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9998; font-size: 20px; filter: drop-shadow(0 0 6px rgba(57,231,95,0.35)); will-change: transform; }
