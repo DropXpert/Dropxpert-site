@@ -14,12 +14,12 @@
     --gradient-end: #121a24;
 
     /* Cursor line behavior (tweak for shorter/longer tail) */
-    --cursor-line-lag: 0.45; /* higher = faster catch-up (less lag) */
-    --cursor-angle-lag: 0.50; /* smoothing factor for angle */
+    --cursor-line-lag: 0.25; /* lower = slower, smoother tracking */
+    --cursor-angle-lag: 0.30; /* smoothing factor for angle - slower for smooth rotation */
     --cursor-base-len: 12; /* base visual length in px when idle */
     --cursor-len-scale: 1.2; /* scales with pointer speed - INCREASED for stretch effect */
-    --cursor-max-len: 120; /* clamp maximum length - allow longer stretch */
-    --cursor-length-lag: 0.18; /* smoothing for length transitions - FASTER for responsive stretch */
+    --cursor-max-len: 200; /* clamp maximum length - INCREASED to 200px */
+    --cursor-length-lag: 0.15; /* smoothing for length transitions - smooth stretch */
     --cursor-hide-delay: 200; /* ms before hiding after pointerup */
 }
 
