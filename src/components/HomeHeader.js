@@ -70,7 +70,7 @@ number: { value: 30, density: { enable: true, area: 900 } },
         <div className="row gx-5 align-items-center justify-content-center">
           <div className="col-12 text-center">
             <div className="my-5 hero-content revealable" data-animate="fade-up">
-<h1 className="display-5 fw-bolder mb-3">Faizi • DropXpert</h1>
+<h1 className="display-5 fw-bolder mb-3">Faizi • FaiziDX</h1>
               <p className="lead fw-normal mb-4">Web3 specialist building AI and automation tools, managing communities, and helping projects grow professionally.</p>
               <div className="typed-line mb-4">
                 <span className="typed-text">{typedText}</span>

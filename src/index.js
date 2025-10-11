@@ -39,41 +39,37 @@ root.render(
 mo.observe(document.body, { childList: true, subtree: true });
 })();
 
-// Cute mouse cursor follower (paw emoji only; works on mouse and touch)
-(function initCursorFollower() {
-  const pet = document.createElement('div');
-  pet.className = 'cursor-pet';
-  pet.textContent = '🐾';
-  document.body.appendChild(pet);
+// Pointer follower: a single line that chases the cursor/finger
+(function initPointerLine() {
+  const line = document.createElement('div');
+  line.className = 'cursor-line';
+  document.body.appendChild(line);
 
   let x = window.innerWidth / 2, y = window.innerHeight / 2;
-  let px = x, py = y;
+  let lx = x, ly = y; // lagging endpoint
   const lerp = (a, b, n) => (1 - n) * a + n * b;
-  let active = false;
-  const show = () => { pet.classList.add('show'); active = true; };
-  const hide = () => { pet.classList.remove('show'); active = false; };
 
-  const onMove = (nx, ny) => {
-    x = nx; y = ny; show();
-  };
+  const show = () => line.classList.add('show');
+  const hide = () => line.classList.remove('show');
+  const onMove = (nx, ny) => { x = nx; y = ny; show(); };
 
-  // Pointer events (mouse + touch where supported)
   window.addEventListener('pointermove', (e) => onMove(e.clientX, e.clientY), { passive: true });
-  window.addEventListener('pointerdown', () => show(), { passive: true });
+  window.addEventListener('pointerdown', show, { passive: true });
   window.addEventListener('pointerup', () => setTimeout(hide, 200), { passive: true });
-  window.addEventListener('pointercancel', () => hide(), { passive: true });
-
-  // Fallbacks
-  window.addEventListener('touchmove', (e) => {
-    if (e.touches && e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY);
-  }, { passive: true });
-  window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+  window.addEventListener('pointercancel', hide, { passive: true });
 
   function raf() {
-    px = lerp(px, x - 12, 0.14);
-    py = lerp(py, y - 12, 0.14);
-    pet.style.left = px + 'px';
-    pet.style.top = py + 'px';
+    // Smoothly chase the pointer
+    lx = lerp(lx, x, 0.18);
+    ly = lerp(ly, y, 0.18);
+
+    const dx = x - lx;
+    const dy = y - ly;
+    const length = Math.max(2, Math.hypot(dx, dy));
+    const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+
+    line.style.width = length + 'px';
+    line.style.transform = `translate(${lx}px, ${ly}px) rotate(${angle}deg)`;
     requestAnimationFrame(raf);
   }
   requestAnimationFrame(raf);

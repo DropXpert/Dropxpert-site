@@ -73,10 +73,10 @@ section h2 {
 
 /* Navbar */
 .web3-navbar {
-    background-color: rgba(10, 25, 47, 0.95) !important; /* More opaque, watery dark */
-    backdrop-filter: blur(10px); /* Increased blur */
-    border-bottom: 1px solid rgba(128, 223, 255, 0.2); /* Subtle border */
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Professional shadow */
+    background-color: transparent !important;
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(128, 223, 255, 0.15);
+    box-shadow: none;
     padding: 0.8rem 0;
 }
 
@@ -810,13 +810,10 @@ footer a.link-light.small:hover {
     transform: translateY(-2px);
 }
 
-/* Cursor follow - paw only */
-.cursor-dot, .cursor-ring { display: none !important; }
-.cursor-pet { opacity: 0; transition: opacity 180ms ease; }
-.cursor-pet.show { opacity: 1; }
-
-/* Cursor pet (emoji) */
-.cursor-pet { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9998; font-size: 20px; filter: drop-shadow(0 0 6px rgba(57,231,95,0.35)); will-change: transform; }
+/* Cursor follow - line */
+.cursor-dot, .cursor-ring, .cursor-pet { display: none !important; }
+.cursor-line { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9998; height: 2px; background: var(--brand-green); border-radius: 2px; box-shadow: 0 0 8px rgba(57,231,95,0.2); transform-origin: 0 50%; opacity: 0; transition: opacity 150ms ease; will-change: transform, width, opacity; }
+.cursor-line.show { opacity: 1; }
 
 /* Portfolio projects and unified cards */
 .project-card,
