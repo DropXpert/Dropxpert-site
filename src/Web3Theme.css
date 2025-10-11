@@ -16,10 +16,10 @@
     /* Cursor line behavior (tweak for shorter/longer tail) */
     --cursor-line-lag: 0.45; /* higher = faster catch-up (less lag) */
     --cursor-angle-lag: 0.50; /* smoothing factor for angle */
-    --cursor-base-len: 15; /* base visual length in px - made smaller */
-    --cursor-len-scale: 0.3; /* scales with pointer speed - reduced */
-    --cursor-max-len: 60; /* clamp maximum length - much smaller */
-    --cursor-length-lag: 0.35; /* smoothing for length transitions */
+    --cursor-base-len: 12; /* base visual length in px when idle */
+    --cursor-len-scale: 1.2; /* scales with pointer speed - INCREASED for stretch effect */
+    --cursor-max-len: 120; /* clamp maximum length - allow longer stretch */
+    --cursor-length-lag: 0.18; /* smoothing for length transitions - FASTER for responsive stretch */
     --cursor-hide-delay: 200; /* ms before hiding after pointerup */
 }
 
