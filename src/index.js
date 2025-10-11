@@ -51,8 +51,15 @@ mo.observe(document.body, { childList: true, subtree: true });
 
   const lerp = (a, b, n) => (1 - n) * a + n * b;
   const css = getComputedStyle(document.documentElement);
-  const lag = Math.min(0.9, Math.max(0.05, parseFloat(css.getPropertyValue('--cursor-line-lag')) || 0.18));
-  const angleLag = Math.min(0.9, Math.max(0.05, parseFloat(css.getPropertyValue('--cursor-angle-lag')) || 0.25));
+
+  // Tunables from CSS variables with sensible defaults
+  const lag = Math.min(0.9, Math.max(0.05, parseFloat(css.getPropertyValue('--cursor-line-lag')) || 0.28));
+  const angleLag = Math.min(0.9, Math.max(0.05, parseFloat(css.getPropertyValue('--cursor-angle-lag')) || 0.30));
+  const baseLen = Math.max(0, parseFloat(css.getPropertyValue('--cursor-base-len')) || 40);
+  const lenScale = Math.max(0, parseFloat(css.getPropertyValue('--cursor-len-scale')) || 0.6);
+  const maxLen = Math.max(10, parseFloat(css.getPropertyValue('--cursor-max-len')) || 160);
+  const lengthLag = Math.min(0.9, Math.max(0.05, parseFloat(css.getPropertyValue('--cursor-length-lag')) || 0.22));
+  const hideDelay = Math.max(0, parseInt(css.getPropertyValue('--cursor-hide-delay')) || 260);
 
   const show = () => line.classList.add('show');
   const hide = () => line.classList.remove('show');
@@ -60,10 +67,10 @@ mo.observe(document.body, { childList: true, subtree: true });
 
   window.addEventListener('pointermove', (e) => onMove(e.clientX, e.clientY), { passive: true });
   window.addEventListener('pointerdown', show, { passive: true });
-  window.addEventListener('pointerup', () => setTimeout(hide, 180), { passive: true });
+  window.addEventListener('pointerup', () => setTimeout(hide, hideDelay), { passive: true });
   window.addEventListener('pointercancel', hide, { passive: true });
 
-  let lastLen = 0;
+  let lastLen = baseLen;
   function raf() {
     // Smoothly chase the pointer with configurable lag
     lx = lerp(lx, x, lag);
@@ -71,15 +78,18 @@ mo.observe(document.body, { childList: true, subtree: true });
 
     const dx = x - lx;
     const dy = y - ly;
-    const targetLen = Math.max(2, Math.hypot(dx, dy));
-    const length = lerp(lastLen, targetLen, 0.35); // smooth length for flex feel
+
+    // Decouple visual length from chase speed for a smoother, longer feel
+    const dyn = Math.hypot(dx, dy);
+    const targetLen = Math.min(maxLen, baseLen + lenScale * dyn);
+    const length = lerp(lastLen, targetLen, lengthLag);
     lastLen = length;
 
     const ang = Math.atan2(dy, dx) * (180 / Math.PI);
     la = lerp(la, ang, angleLag);
 
     line.style.width = length + 'px';
-    line.style.transform = `translate(${lx}px, ${ly}px) rotate(${la}deg)`;
+    line.style.transform = `translate3d(${lx}px, ${ly}px, 0) rotate(${la}deg)`;
     requestAnimationFrame(raf);
   }
   requestAnimationFrame(raf);

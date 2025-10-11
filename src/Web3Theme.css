@@ -14,8 +14,13 @@
     --gradient-end: #121a24;
 
     /* Cursor line behavior (tweak for shorter/longer tail) */
-    --cursor-line-lag: 0.18; /* lower = longer tail, higher = shorter tail */
-    --cursor-angle-lag: 0.25; /* smoothing factor for angle */
+    --cursor-line-lag: 0.28; /* higher = faster catch-up (less lag) */
+    --cursor-angle-lag: 0.30; /* smoothing factor for angle */
+    --cursor-base-len: 40; /* base visual length in px */
+    --cursor-len-scale: 0.6; /* scales with pointer speed */
+    --cursor-max-len: 160; /* clamp maximum length */
+    --cursor-length-lag: 0.22; /* smoothing for length transitions */
+    --cursor-hide-delay: 260; /* ms before hiding after pointerup */
 }
 
 body, html, #root, .d-flex.flex-column.min-vh-100 {
@@ -816,7 +821,7 @@ footer a.link-light.small:hover {
 
 /* Cursor follow - line */
 .cursor-dot, .cursor-ring, .cursor-pet { display: none !important; }
-.cursor-line { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9998; height: 2px; background: var(--brand-green); border-radius: 2px; box-shadow: 0 0 8px rgba(57,231,95,0.2); transform-origin: 0 50%; opacity: 0; transition: opacity 150ms ease; will-change: transform, width, opacity; }
+.cursor-line { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9998; height: var(--cursor-thickness, 2px); background: var(--brand-green); border-radius: 2px; box-shadow: 0 0 8px rgba(57,231,95,0.2); transform-origin: 0 50%; opacity: 0; transition: opacity 150ms ease; will-change: transform, width, opacity; backface-visibility: hidden; contain: layout paint style; }
 .cursor-line.show { opacity: 1; }
 
 /* Portfolio projects and unified cards */
