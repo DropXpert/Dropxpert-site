@@ -6,8 +6,8 @@ const About = () => {
       <div className="container px-5 my-5">
         <div className="row gx-5 align-items-center">
           <div className="col-lg-7 mb-4 mb-lg-0">
-            <h2 className="fw-bolder mb-3">About Faizi</h2>
-            <p className="lead">I'm Faizi, the owner of <strong>DropXpert</strong>. I’ve been in Web3 for a long time, building and testing AI and automation tools for many projects.</p>
+<h2 className="fw-bolder mb-3">About Me</h2>
+<p className="lead">I'm Faizi, owner of <strong>DropXpert</strong>. I’ve been in Web3 for a long time, building and testing AI and automation tools for many projects.</p>
             <p className="mb-3">Beyond engineering, I manage communities, support project development, and help teams with professional social media growth. I aim for clean execution and measurable outcomes.</p>
             <ul className="list-unstyled mb-4">
               <li className="mb-2"><i className="bi bi-check2-circle me-2"></i>AI & automation for Web3 workflows</li>

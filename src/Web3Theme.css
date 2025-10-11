@@ -12,6 +12,10 @@
     --text-dark: #9fb0c2; /* Muted secondary text */
     --gradient-start: #0b121a;
     --gradient-end: #121a24;
+
+    /* Cursor line behavior (tweak for shorter/longer tail) */
+    --cursor-line-lag: 0.18; /* lower = longer tail, higher = shorter tail */
+    --cursor-angle-lag: 0.25; /* smoothing factor for angle */
 }
 
 body, html, #root, .d-flex.flex-column.min-vh-100 {

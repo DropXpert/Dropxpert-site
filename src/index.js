@@ -47,7 +47,12 @@ mo.observe(document.body, { childList: true, subtree: true });
 
   let x = window.innerWidth / 2, y = window.innerHeight / 2;
   let lx = x, ly = y; // lagging endpoint
+  let la = 0; // smoothed angle
+
   const lerp = (a, b, n) => (1 - n) * a + n * b;
+  const css = getComputedStyle(document.documentElement);
+  const lag = Math.min(0.9, Math.max(0.05, parseFloat(css.getPropertyValue('--cursor-line-lag')) || 0.18));
+  const angleLag = Math.min(0.9, Math.max(0.05, parseFloat(css.getPropertyValue('--cursor-angle-lag')) || 0.25));
 
   const show = () => line.classList.add('show');
   const hide = () => line.classList.remove('show');
@@ -55,21 +60,26 @@ mo.observe(document.body, { childList: true, subtree: true });
 
   window.addEventListener('pointermove', (e) => onMove(e.clientX, e.clientY), { passive: true });
   window.addEventListener('pointerdown', show, { passive: true });
-  window.addEventListener('pointerup', () => setTimeout(hide, 200), { passive: true });
+  window.addEventListener('pointerup', () => setTimeout(hide, 180), { passive: true });
   window.addEventListener('pointercancel', hide, { passive: true });
 
+  let lastLen = 0;
   function raf() {
-    // Smoothly chase the pointer
-    lx = lerp(lx, x, 0.18);
-    ly = lerp(ly, y, 0.18);
+    // Smoothly chase the pointer with configurable lag
+    lx = lerp(lx, x, lag);
+    ly = lerp(ly, y, lag);
 
     const dx = x - lx;
     const dy = y - ly;
-    const length = Math.max(2, Math.hypot(dx, dy));
-    const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+    const targetLen = Math.max(2, Math.hypot(dx, dy));
+    const length = lerp(lastLen, targetLen, 0.35); // smooth length for flex feel
+    lastLen = length;
+
+    const ang = Math.atan2(dy, dx) * (180 / Math.PI);
+    la = lerp(la, ang, angleLag);
 
     line.style.width = length + 'px';
-    line.style.transform = `translate(${lx}px, ${ly}px) rotate(${angle}deg)`;
+    line.style.transform = `translate(${lx}px, ${ly}px) rotate(${la}deg)`;
     requestAnimationFrame(raf);
   }
   requestAnimationFrame(raf);
