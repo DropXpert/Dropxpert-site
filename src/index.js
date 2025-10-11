@@ -39,30 +39,24 @@ root.render(
 mo.observe(document.body, { childList: true, subtree: true });
 })();
 
-// Pointer follower: a single line that chases the cursor/finger
-(function initPointerLine() {
-  const line = document.createElement('div');
-  line.className = 'cursor-line';
-  document.body.appendChild(line);
+// Pointer follower: a smooth glowing dot that chases the cursor
+(function initPointerDot() {
+  const dot = document.createElement('div');
+  dot.className = 'cursor-dot';
+  document.body.appendChild(dot);
 
   let x = window.innerWidth / 2, y = window.innerHeight / 2;
-  let lx = x, ly = y; // lagging endpoint
-  let la = 0; // smoothed angle
+  let dx = x, dy = y; // dot position with lag
 
   const lerp = (a, b, n) => (1 - n) * a + n * b;
   const css = getComputedStyle(document.documentElement);
 
   // Tunables from CSS variables with sensible defaults
-  const lag = Math.min(0.9, Math.max(0.05, parseFloat(css.getPropertyValue('--cursor-line-lag')) || 0.28));
-  const angleLag = Math.min(0.9, Math.max(0.05, parseFloat(css.getPropertyValue('--cursor-angle-lag')) || 0.30));
-  const baseLen = Math.max(0, parseFloat(css.getPropertyValue('--cursor-base-len')) || 40);
-  const lenScale = Math.max(0, parseFloat(css.getPropertyValue('--cursor-len-scale')) || 0.6);
-  const maxLen = Math.max(10, parseFloat(css.getPropertyValue('--cursor-max-len')) || 160);
-  const lengthLag = Math.min(0.9, Math.max(0.05, parseFloat(css.getPropertyValue('--cursor-length-lag')) || 0.22));
-  const hideDelay = Math.max(0, parseInt(css.getPropertyValue('--cursor-hide-delay')) || 260);
+  const lag = Math.min(0.9, Math.max(0.05, parseFloat(css.getPropertyValue('--cursor-dot-lag')) || 0.15));
+  const hideDelay = Math.max(0, parseInt(css.getPropertyValue('--cursor-hide-delay')) || 200);
 
-  const show = () => line.classList.add('show');
-  const hide = () => line.classList.remove('show');
+  const show = () => dot.classList.add('show');
+  const hide = () => dot.classList.remove('show');
   const onMove = (nx, ny) => { x = nx; y = ny; show(); };
 
   window.addEventListener('pointermove', (e) => onMove(e.clientX, e.clientY), { passive: true });
@@ -70,26 +64,12 @@ mo.observe(document.body, { childList: true, subtree: true });
   window.addEventListener('pointerup', () => setTimeout(hide, hideDelay), { passive: true });
   window.addEventListener('pointercancel', hide, { passive: true });
 
-  let lastLen = baseLen;
   function raf() {
-    // Smoothly chase the pointer with configurable lag
-    lx = lerp(lx, x, lag);
-    ly = lerp(ly, y, lag);
+    // Smoothly chase the pointer with lag
+    dx = lerp(dx, x, lag);
+    dy = lerp(dy, y, lag);
 
-    const dx = x - lx;
-    const dy = y - ly;
-
-    // Decouple visual length from chase speed for a smoother, longer feel
-    const dyn = Math.hypot(dx, dy);
-    const targetLen = Math.min(maxLen, baseLen + lenScale * dyn);
-    const length = lerp(lastLen, targetLen, lengthLag);
-    lastLen = length;
-
-    const ang = Math.atan2(dy, dx) * (180 / Math.PI);
-    la = lerp(la, ang, angleLag);
-
-    line.style.width = length + 'px';
-    line.style.transform = `translate3d(${lx}px, ${ly}px, 0) rotate(${la}deg)`;
+    dot.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
     requestAnimationFrame(raf);
   }
   requestAnimationFrame(raf);

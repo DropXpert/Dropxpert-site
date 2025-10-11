@@ -13,13 +13,10 @@
     --gradient-start: #0b121a;
     --gradient-end: #121a24;
 
-    /* Cursor line behavior (tweak for shorter/longer tail) */
-    --cursor-line-lag: 0.25; /* lower = slower, smoother tracking */
-    --cursor-angle-lag: 0.30; /* smoothing factor for angle - slower for smooth rotation */
-    --cursor-base-len: 12; /* base visual length in px when idle */
-    --cursor-len-scale: 1.2; /* scales with pointer speed - INCREASED for stretch effect */
-    --cursor-max-len: 200; /* clamp maximum length - INCREASED to 200px */
-    --cursor-length-lag: 0.15; /* smoothing for length transitions - smooth stretch */
+    /* Cursor dot behavior */
+    --cursor-dot-lag: 0.15; /* lower = slower, smoother tracking */
+    --cursor-dot-size: 12px; /* size of the glowing dot */
+    --cursor-dot-glow: 20px; /* glow radius */
     --cursor-hide-delay: 200; /* ms before hiding after pointerup */
 }
 
@@ -819,10 +816,27 @@ footer a.link-light.small:hover {
     transform: translateY(-2px);
 }
 
-/* Cursor follow - line */
-.cursor-dot, .cursor-ring, .cursor-pet { display: none !important; }
-.cursor-line { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9998; height: var(--cursor-thickness, 2px); background: var(--brand-green); border-radius: 2px; box-shadow: 0 0 8px rgba(57,231,95,0.2); transform-origin: 0 50%; opacity: 0; transition: opacity 150ms ease; will-change: transform, width, opacity; backface-visibility: hidden; contain: layout paint style; }
-.cursor-line.show { opacity: 1; }
+/* Cursor follow - glowing dot */
+.cursor-ring, .cursor-pet, .cursor-line { display: none !important; }
+.cursor-dot {
+    position: fixed;
+    left: calc(var(--cursor-dot-size) / -2);
+    top: calc(var(--cursor-dot-size) / -2);
+    width: var(--cursor-dot-size);
+    height: var(--cursor-dot-size);
+    pointer-events: none;
+    z-index: 9998;
+    background: var(--brand-green);
+    border-radius: 50%;
+    box-shadow: 0 0 var(--cursor-dot-glow) rgba(57, 231, 95, 0.6),
+                0 0 calc(var(--cursor-dot-glow) / 2) rgba(57, 231, 95, 0.8);
+    opacity: 0;
+    transition: opacity 150ms ease;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    contain: layout paint style;
+}
+.cursor-dot.show { opacity: 1; }
 
 /* Portfolio projects and unified cards */
 .project-card,
