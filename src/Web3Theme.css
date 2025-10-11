@@ -14,13 +14,13 @@
     --gradient-end: #121a24;
 
     /* Cursor line behavior (tweak for shorter/longer tail) */
-    --cursor-line-lag: 0.28; /* higher = faster catch-up (less lag) */
-    --cursor-angle-lag: 0.30; /* smoothing factor for angle */
-    --cursor-base-len: 40; /* base visual length in px */
-    --cursor-len-scale: 0.6; /* scales with pointer speed */
-    --cursor-max-len: 160; /* clamp maximum length */
-    --cursor-length-lag: 0.22; /* smoothing for length transitions */
-    --cursor-hide-delay: 260; /* ms before hiding after pointerup */
+    --cursor-line-lag: 0.45; /* higher = faster catch-up (less lag) */
+    --cursor-angle-lag: 0.50; /* smoothing factor for angle */
+    --cursor-base-len: 15; /* base visual length in px - made smaller */
+    --cursor-len-scale: 0.3; /* scales with pointer speed - reduced */
+    --cursor-max-len: 60; /* clamp maximum length - much smaller */
+    --cursor-length-lag: 0.35; /* smoothing for length transitions */
+    --cursor-hide-delay: 200; /* ms before hiding after pointerup */
 }
 
 body, html, #root, .d-flex.flex-column.min-vh-100 {
