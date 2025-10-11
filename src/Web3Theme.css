@@ -810,9 +810,10 @@ footer a.link-light.small:hover {
     transform: translateY(-2px);
 }
 
-/* Cursor follow - disabled (paw only) */
+/* Cursor follow - paw only */
 .cursor-dot, .cursor-ring { display: none !important; }
-@media (hover: none) and (pointer: coarse) { .cursor-pet { display: none; } }
+.cursor-pet { opacity: 0; transition: opacity 180ms ease; }
+.cursor-pet.show { opacity: 1; }
 
 /* Cursor pet (emoji) */
 .cursor-pet { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9998; font-size: 20px; filter: drop-shadow(0 0 6px rgba(57,231,95,0.35)); will-change: transform; }

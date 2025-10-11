@@ -39,28 +39,41 @@ root.render(
 mo.observe(document.body, { childList: true, subtree: true });
 })();
 
-// Cute mouse cursor follower (paw emoji only)
+// Cute mouse cursor follower (paw emoji only; works on mouse and touch)
 (function initCursorFollower() {
-  if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) return;
   const pet = document.createElement('div');
   pet.className = 'cursor-pet';
   pet.textContent = '🐾';
   document.body.appendChild(pet);
 
-  let mouseX = 0, mouseY = 0;
-  let petX = 0, petY = 0;
-
+  let x = window.innerWidth / 2, y = window.innerHeight / 2;
+  let px = x, py = y;
   const lerp = (a, b, n) => (1 - n) * a + n * b;
+  let active = false;
+  const show = () => { pet.classList.add('show'); active = true; };
+  const hide = () => { pet.classList.remove('show'); active = false; };
 
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX; mouseY = e.clientY;
-  });
+  const onMove = (nx, ny) => {
+    x = nx; y = ny; show();
+  };
+
+  // Pointer events (mouse + touch where supported)
+  window.addEventListener('pointermove', (e) => onMove(e.clientX, e.clientY), { passive: true });
+  window.addEventListener('pointerdown', () => show(), { passive: true });
+  window.addEventListener('pointerup', () => setTimeout(hide, 200), { passive: true });
+  window.addEventListener('pointercancel', () => hide(), { passive: true });
+
+  // Fallbacks
+  window.addEventListener('touchmove', (e) => {
+    if (e.touches && e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
 
   function raf() {
-    petX = lerp(petX, mouseX - 12, 0.14);
-    petY = lerp(petY, mouseY - 12, 0.14);
-    pet.style.left = petX + 'px';
-    pet.style.top = petY + 'px';
+    px = lerp(px, x - 12, 0.14);
+    py = lerp(py, y - 12, 0.14);
+    pet.style.left = px + 'px';
+    pet.style.top = py + 'px';
     requestAnimationFrame(raf);
   }
   requestAnimationFrame(raf);
