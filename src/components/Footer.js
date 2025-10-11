@@ -7,7 +7,7 @@ const Footer = () => {
       <div className="container px-5">
         <div className="row align-items-center justify-content-between flex-column flex-sm-row">
           <div className="col-auto">
-            <div className="small m-0 text-white">Copyright &copy; DropXpert X Tool 2025</div>
+<div className="small m-0 text-white">Copyright © FaiziDX 2025</div>
           </div>
           <div className="col-auto d-flex align-items-center gap-3">
             <a className="link-light small" href="https://x.com/dropxpert5" target="_blank" rel="noreferrer" title="X / Twitter"><i className="bi bi-twitter-x"></i></a>
