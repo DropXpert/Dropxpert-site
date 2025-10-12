@@ -8,9 +8,9 @@ const HowItWorks = () => {
           <h2 className="fw-bolder">Get Started in 3 Simple Steps</h2>
           <p className="lead fw-normal text-muted mb-0">Start automating your Twitter growth in minutes.</p>
         </div>
-        <div className="row gx-5 justify-content-center">
+        <div className="row gx-4 gy-4 justify-content-center">
           {/* Step 1 */}
-<div className="col-md-4 text-center mb-4 revealable" data-animate="fade-up">
+<div className="col-12 col-sm-6 col-md-4 text-center revealable" data-animate="fade-up">
             <div className="how-it-works-step card-equal h-100">
               <div className="step-number">1</div>
               <h3 className="h5">Install & Authenticate</h3>
@@ -18,7 +18,7 @@ const HowItWorks = () => {
             </div>
           </div>
           {/* Step 2 */}
-<div className="col-md-4 text-center mb-4 revealable" data-animate="fade-up" style={{ transitionDelay: '120ms' }}>
+<div className="col-12 col-sm-6 col-md-4 text-center revealable" data-animate="fade-up" style={{ transitionDelay: '120ms' }}>
             <div className="how-it-works-step card-equal h-100">
               <div className="step-number">2</div>
               <h3 className="h5">Choose Your Automation</h3>
@@ -26,7 +26,7 @@ const HowItWorks = () => {
             </div>
           </div>
           {/* Step 3 */}
-<div className="col-md-4 text-center mb-4 revealable" data-animate="fade-up" style={{ transitionDelay: '240ms' }}>
+<div className="col-12 col-sm-6 col-md-4 text-center revealable" data-animate="fade-up" style={{ transitionDelay: '240ms' }}>
             <div className="how-it-works-step card-equal h-100">
               <div className="step-number">3</div>
               <h3 className="h5">Configure & Launch</h3>

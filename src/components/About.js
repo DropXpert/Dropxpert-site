@@ -18,25 +18,25 @@ const About = () => {
             </ul>
 
             <div className="row g-3">
-              <div className="col-6 col-md-3">
+              <div className="col-6 col-sm-3">
                 <div className="stats p-3 text-center rounded-3">
                   <div className="h4 m-0">2+</div>
                   <div className="small text-muted">Years Dev</div>
                 </div>
               </div>
-              <div className="col-6 col-md-3">
+              <div className="col-6 col-sm-3">
                 <div className="stats p-3 text-center rounded-3">
                   <div className="h4 m-0">Web3+</div>
                   <div className="small text-muted">Years active</div>
                 </div>
               </div>
-              <div className="col-6 col-md-3">
+              <div className="col-6 col-sm-3">
                 <div className="stats p-3 text-center rounded-3">
                   <div className="h4 m-0">Tools</div>
                   <div className="small text-muted">AI & automation</div>
                 </div>
               </div>
-              <div className="col-6 col-md-3">
+              <div className="col-6 col-sm-3">
                 <div className="stats p-3 text-center rounded-3">
                   <div className="h4 m-0">Communities</div>
                   <div className="small text-muted">Managed</div>
