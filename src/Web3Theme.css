@@ -87,16 +87,17 @@ section h2 {
 }
 
 .web3-navbar-brand {
-    color: var(--primary-color) !important;
+    color: #d4e2f0 !important;
     font-size: 1.8rem;
-    text-shadow: 0 0 8px rgba(128, 223, 255, 0.6);
+    font-weight: 600;
+    text-shadow: none;
     transition: all 0.3s ease-in-out;
 }
 
 .web3-navbar-brand:hover {
-    color: var(--accent-color) !important;
-    text-shadow: 0 0 12px rgba(128, 255, 191, 0.8);
-    transform: scale(1.03);
+    color: #e9eef6 !important;
+    text-shadow: none;
+    transform: translateY(-1px);
 }
 
 .web3-nav-link {
