@@ -39,7 +39,7 @@ const About = () => {
               <div className="col-6 col-md-3">
                 <div className="stats p-3 text-center rounded-3">
                   <div className="h4 m-0">Communities</div>
-                  <div className="small text-muted">Managed & grown</div>
+                  <div className="small text-muted">Managed</div>
                 </div>
               </div>
             </div>
