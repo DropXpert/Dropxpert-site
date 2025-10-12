@@ -21,52 +21,32 @@ const Contact = () => {
                   <div className="contact-card-icon">
                     <i className="bi bi-envelope-fill"></i>
                   </div>
-                  <div className="contact-card-content">
-                    <h4>Email</h4>
-                    <p>dropxpert5@gmail.com</p>
-                  </div>
-                  <div className="contact-card-arrow">
-                    <i className="bi bi-arrow-right"></i>
-                  </div>
+                  <h4>Email</h4>
+                  <p>dropxpert5@gmail.com</p>
                 </a>
 
                 <a href="https://t.me/DropXpert5" target="_blank" rel="noreferrer" className="contact-card">
                   <div className="contact-card-icon">
                     <i className="bi bi-telegram"></i>
                   </div>
-                  <div className="contact-card-content">
-                    <h4>Telegram Channel</h4>
-                    <p>@DropXpert5</p>
-                  </div>
-                  <div className="contact-card-arrow">
-                    <i className="bi bi-arrow-right"></i>
-                  </div>
+                  <h4>Telegram Channel</h4>
+                  <p>@DropXpert5</p>
                 </a>
 
                 <a href="https://t.me/faiziweb3" target="_blank" rel="noreferrer" className="contact-card">
                   <div className="contact-card-icon">
                     <i className="bi bi-person-fill"></i>
                   </div>
-                  <div className="contact-card-content">
-                    <h4>Direct Chat</h4>
-                    <p>@faiziweb3</p>
-                  </div>
-                  <div className="contact-card-arrow">
-                    <i className="bi bi-arrow-right"></i>
-                  </div>
+                  <h4>Direct Chat</h4>
+                  <p>@faiziweb3</p>
                 </a>
 
                 <a href="https://x.com/dropxpert5" target="_blank" rel="noreferrer" className="contact-card">
                   <div className="contact-card-icon">
                     <i className="bi bi-twitter-x"></i>
                   </div>
-                  <div className="contact-card-content">
-                    <h4>X / Twitter</h4>
-                    <p>@dropxpert5</p>
-                  </div>
-                  <div className="contact-card-arrow">
-                    <i className="bi bi-arrow-right"></i>
-                  </div>
+                  <h4>X / Twitter</h4>
+                  <p>@dropxpert5</p>
                 </a>
 
               </div>
