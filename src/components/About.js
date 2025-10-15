@@ -8,7 +8,7 @@ const About = () => {
           <div className="about-primary">
             <span className="about-chip">
               <i className="bi bi-stars me-2" />
-              DropXpert Founder · Web3 Specialist
+              DropXpert Founder | Web3 Specialist
             </span>
             <h2 className="about-title">Crafting polished Web3 experiences with measurable impact</h2>
             <p className="lead about-lead">
@@ -24,7 +24,7 @@ const About = () => {
               <div>
                 <h3>Strategy + Execution</h3>
                 <p>
-                  I combine product thinking, clean code, and community strategy so teams don't just ship features—they ship outcomes.
+                  I combine product thinking, clean code, and community strategy so teams do not just ship features - they ship outcomes.
                   From React frontends to automation pipelines and live community operations, I stay close to the metrics that matter.
                 </p>
               </div>
@@ -55,7 +55,7 @@ const About = () => {
                 <div className="label">Communities activated & managed</div>
               </div>
               <div className="about-stat-card">
-                <div className="metric">0 → 1</div>
+                <div className="metric">0 to 1</div>
                 <div className="label">Product journeys guided end-to-end</div>
               </div>
             </div>
