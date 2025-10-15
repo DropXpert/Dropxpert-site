@@ -29,7 +29,7 @@ const Projects = () => {
           <h2 className="fw-bolder">Selected Work</h2>
           <p className="lead">AI and automation tools for Web3 projects. More projects are in progress.</p>
         </div>
-        <div className="row gx-5 row-cols-1 row-cols-md-2 row-cols-lg-3">
+        <div className="row gx-4 projects-grid">
           {/* X Bot Project */}
           <div className="col mb-5 revealable" data-animate="fade-up">
             <div className="project-card h-100">

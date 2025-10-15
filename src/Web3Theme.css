@@ -402,15 +402,20 @@ section h2 {
 }
 
 .contact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: stretch;
     gap: 16px;
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    justify-items: stretch;
-    align-items: stretch;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
 }
+.contact-grid::-webkit-scrollbar { display: none; }
 
 .contact-card {
     display: flex;
@@ -427,8 +432,10 @@ section h2 {
     transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
     position: relative;
     overflow: hidden;
-    min-width: 200px;
+    min-width: 220px;
     min-height: 180px;
+    flex: 0 0 240px;
+    scroll-snap-align: center;
 }
 
 .contact-card::after {
@@ -489,17 +496,16 @@ section h2 {
 
 @media (max-width: 992px) {
     .contact-web4-title { font-size: 2rem; }
+    .contact-grid {
+        justify-content: flex-start;
+    }
 }
 
-@media (max-width: 576px) {
-    .contact-web4-title { font-size: 1.8rem; }
-    .contact-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
+@media (max-width: 768px) {
     .contact-card {
         padding: 24px 20px;
-        min-height: 160px;
+        min-width: 200px;
+        flex: 0 0 210px;
     }
     .contact-card-icon {
         width: 56px;
@@ -508,11 +514,90 @@ section h2 {
     .contact-card-icon i { font-size: 1.3rem; }
     .contact-card h4 { font-size: 1rem; }
     .contact-card p { font-size: 0.9rem; }
+}
+
+@media (max-width: 576px) {
+    .contact-web4-title { font-size: 1.8rem; }
+    .contact-grid {
+        gap: 12px;
+    }
+    .contact-card {
+        min-width: 190px;
+        flex: 0 0 190px;
+        min-height: 160px;
+    }
     .contact-icon-glow {
         width: 72px;
         height: 72px;
     }
     .contact-icon-glow i { font-size: 1.5rem; }
+}
+
+@media (min-width: 1200px) {
+    .contact-grid {
+        overflow-x: hidden;
+        padding-bottom: 0;
+    }
+    .contact-card {
+        flex: 0 0 calc(25% - 12px);
+    }
+}
+
+/* Responsive multi-card rows retain desktop layout on small screens */
+@media (max-width: 768px) {
+    .projects-grid,
+    .features-grid {
+        margin-inline: -0.5rem;
+    }
+    .projects-grid > .col,
+    .features-grid > .col {
+        padding-inline: 0.5rem;
+    }
+    .projects-grid .project-card {
+        padding: 20px 16px;
+        min-height: 240px;
+    }
+    .projects-grid .project-card .icon { font-size: 1.8rem; }
+    .projects-grid .project-card h3 { font-size: 1rem; }
+    .projects-grid .project-card .small { font-size: 0.75rem; }
+
+    .features-grid .feature-card {
+        padding: 20px 18px;
+        min-height: 240px;
+    }
+    .features-grid .feature-card .feature.icon { font-size: 1.8rem; }
+    .features-grid .feature-card h2 { font-size: 1.05rem; }
+    .features-grid .feature-card p { font-size: 0.95rem; }
+
+    .services-grid {
+        margin-inline: -0.5rem;
+    }
+    .services-grid > .col {
+        padding-inline: 0.5rem;
+    }
+    .services-grid .service-card {
+        padding: 20px 18px;
+        min-height: 220px;
+    }
+    .services-grid .service-card .display-6 { font-size: 1.8rem; }
+    .services-grid .service-card h3 { font-size: 1.05rem; }
+    .services-grid .service-card p { font-size: 0.95rem; }
+
+    .howit-grid {
+        margin-inline: -0.5rem;
+    }
+    .howit-grid > .col {
+        padding-inline: 0.5rem;
+    }
+    .howit-grid .how-it-works-step {
+        padding: 20px 16px !important;
+        min-height: 220px;
+    }
+    .howit-grid .step-number {
+        font-size: 2.4rem;
+    }
+    .howit-grid h3 { font-size: 1.05rem; }
+    .howit-grid p { font-size: 0.95rem; }
 }
 
 /* Privacy Policy & Terms of Service */

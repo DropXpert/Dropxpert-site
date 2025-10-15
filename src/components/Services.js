@@ -8,7 +8,7 @@ const Services = () => {
           <h2 className="fw-bolder">Services</h2>
           <p className="lead">Professional support for Web3 teams and products.</p>
         </div>
-        <div className="row gx-5 row-cols-1 row-cols-md-2 row-cols-lg-4">
+        <div className="row gx-4 services-grid">
           <div className="col mb-4">
             <div className="service-card h-100 p-4 rounded-3">
               <div className="display-6 mb-3"><i className="bi bi-cpu"></i></div>

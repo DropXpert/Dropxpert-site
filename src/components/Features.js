@@ -30,7 +30,7 @@ const Features = () => {
         </div>
         <div className="row gx-5 justify-content-center">
           <div className="col-12">
-            <div className="row gx-5 row-cols-1 row-cols-md-2 row-cols-lg-3">
+            <div className="row gx-4 features-grid">
 <div className="col mb-5 revealable" data-animate="fade-up">
                 <div className="feature-card card-equal h-100">
                   <div className="feature icon"><i className="bi bi-people"></i></div>
