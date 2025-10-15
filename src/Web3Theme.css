@@ -1353,6 +1353,7 @@ footer a.link-light.small:hover {
     color: var(--brand-green);
     font-size: 1.5rem;
     box-shadow: 0 10px 25px rgba(91, 232, 167, 0.2);
+    flex: 0 0 52px;
 }
 .about-highlight h3 {
     font-size: 1.2rem;
@@ -1429,6 +1430,7 @@ footer a.link-light.small:hover {
     place-items: center;
     color: rgba(207, 229, 255, 0.95);
     font-size: 1.4rem;
+    flex: 0 0 52px;
 }
 .about-contact-card h3 {
     margin-bottom: 0.35rem;
@@ -1460,6 +1462,14 @@ footer a.link-light.small:hover {
     .about-highlight {
         flex-direction: column;
         align-items: flex-start;
+        padding: 1.4rem 1.2rem;
+        gap: 1rem;
+    }
+    .about-highlight-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 1.35rem;
+        flex: 0 0 48px;
     }
     .about-stats-grid {
         grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -1467,6 +1477,14 @@ footer a.link-light.small:hover {
     .about-contact-card {
         flex-direction: column;
         align-items: flex-start;
+        padding: 1.5rem 1.3rem;
+        gap: 1rem;
+    }
+    .about-contact-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 1.25rem;
+        flex: 0 0 48px;
     }
 }
 
@@ -1479,6 +1497,33 @@ footer a.link-light.small:hover {
     }
     .about-lead {
         font-size: 1rem;
+    }
+    .about-primary {
+        padding: 1.6rem;
+    }
+    .about-highlight {
+        padding: 1.2rem 1rem;
+    }
+    .about-pill-grid {
+        gap: 0.5rem;
+    }
+    .about-pill-grid span {
+        font-size: 0.78rem;
+    }
+    .about-stats-grid {
+        gap: 0.9rem;
+    }
+    .about-stat-card {
+        padding: 1.25rem 1.05rem;
+    }
+    .about-stat-card .metric {
+        font-size: 1.6rem;
+    }
+    .about-stat-card .label {
+        font-size: 0.8rem;
+    }
+    .about-contact-card {
+        padding: 1.35rem 1.1rem;
     }
 }
 

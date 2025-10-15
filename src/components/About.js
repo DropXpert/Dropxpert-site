@@ -62,7 +62,7 @@ const About = () => {
 
             <div className="about-contact-card">
               <div className="about-contact-icon">
-                <i className="bi bi-send" />
+                <i className="bi bi-telegram" />
               </div>
               <div>
                 <h3>Collaborate with me</h3>
