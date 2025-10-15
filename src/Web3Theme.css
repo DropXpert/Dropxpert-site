@@ -402,20 +402,15 @@ section h2 {
 }
 
 .contact-grid {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: center;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    overflow-x: auto;
-    padding-bottom: 0.5rem;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
+    align-items: stretch;
+    justify-items: stretch;
 }
-.contact-grid::-webkit-scrollbar { display: none; }
 
 .contact-card {
     display: flex;
@@ -423,7 +418,7 @@ section h2 {
     align-items: center;
     text-align: center;
     gap: 12px;
-    padding: 28px 24px;
+    padding: 28px 20px;
     background: rgba(20, 26, 35, 0.65);
     border: 1px solid rgba(255,255,255,0.06);
     border-radius: 14px;
@@ -432,10 +427,9 @@ section h2 {
     transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
     position: relative;
     overflow: hidden;
-    min-width: 220px;
+    min-width: 0;
     min-height: 180px;
-    flex: 0 0 240px;
-    scroll-snap-align: center;
+    width: 100%;
 }
 
 .contact-card::after {
@@ -496,109 +490,137 @@ section h2 {
 
 @media (max-width: 992px) {
     .contact-web4-title { font-size: 2rem; }
-    .contact-grid {
-        justify-content: flex-start;
-    }
 }
 
 @media (max-width: 768px) {
     .contact-card {
-        padding: 24px 20px;
-        min-width: 200px;
-        flex: 0 0 210px;
+        padding: 22px 16px;
+        min-height: 150px;
     }
     .contact-card-icon {
-        width: 56px;
-        height: 56px;
+        width: 52px;
+        height: 52px;
     }
-    .contact-card-icon i { font-size: 1.3rem; }
-    .contact-card h4 { font-size: 1rem; }
-    .contact-card p { font-size: 0.9rem; }
+    .contact-card-icon i { font-size: 1.2rem; }
+    .contact-card h4 { font-size: 0.95rem; }
+    .contact-card p { font-size: 0.85rem; }
 }
 
 @media (max-width: 576px) {
-    .contact-web4-title { font-size: 1.8rem; }
+    .contact-web4-title { font-size: 1.7rem; }
     .contact-grid {
-        gap: 12px;
+        gap: 10px;
     }
     .contact-card {
-        min-width: 190px;
-        flex: 0 0 190px;
-        min-height: 160px;
+        padding: 18px 12px;
+        min-height: 140px;
     }
-    .contact-icon-glow {
-        width: 72px;
-        height: 72px;
+    .contact-card-icon {
+        width: 46px;
+        height: 46px;
     }
-    .contact-icon-glow i { font-size: 1.5rem; }
+    .contact-card-icon i { font-size: 1.1rem; }
+    .contact-card h4 { font-size: 0.85rem; }
+    .contact-card p { font-size: 0.75rem; }
 }
 
-@media (min-width: 1200px) {
+@media (max-width: 420px) {
     .contact-grid {
-        overflow-x: hidden;
-        padding-bottom: 0;
+        gap: 8px;
     }
     .contact-card {
-        flex: 0 0 calc(25% - 12px);
+        padding: 16px 10px;
+        min-height: 130px;
     }
+    .contact-card-icon {
+        width: 40px;
+        height: 40px;
+    }
+    .contact-card-icon i { font-size: 1rem; }
 }
 
-/* Responsive multi-card rows retain desktop layout on small screens */
+/* Quad/tri card grids keep layout on mobile */
+.projects-grid,
+.features-grid,
+.services-grid,
+.howit-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0 !important;
+}
+
+.projects-grid > .col,
+.features-grid > .col,
+.services-grid > .col,
+.howit-grid > .col {
+    width: 100%;
+    padding: 0 !important;
+}
+
 @media (max-width: 768px) {
     .projects-grid,
-    .features-grid {
-        margin-inline: -0.5rem;
-    }
-    .projects-grid > .col,
-    .features-grid > .col {
-        padding-inline: 0.5rem;
-    }
-    .projects-grid .project-card {
-        padding: 20px 16px;
-        min-height: 240px;
-    }
-    .projects-grid .project-card .icon { font-size: 1.8rem; }
-    .projects-grid .project-card h3 { font-size: 1rem; }
-    .projects-grid .project-card .small { font-size: 0.75rem; }
-
-    .features-grid .feature-card {
-        padding: 20px 18px;
-        min-height: 240px;
-    }
-    .features-grid .feature-card .feature.icon { font-size: 1.8rem; }
-    .features-grid .feature-card h2 { font-size: 1.05rem; }
-    .features-grid .feature-card p { font-size: 0.95rem; }
-
-    .services-grid {
-        margin-inline: -0.5rem;
-    }
-    .services-grid > .col {
-        padding-inline: 0.5rem;
-    }
-    .services-grid .service-card {
-        padding: 20px 18px;
-        min-height: 220px;
-    }
-    .services-grid .service-card .display-6 { font-size: 1.8rem; }
-    .services-grid .service-card h3 { font-size: 1.05rem; }
-    .services-grid .service-card p { font-size: 0.95rem; }
-
+    .features-grid,
+    .services-grid,
     .howit-grid {
-        margin-inline: -0.5rem;
+        gap: 10px;
     }
-    .howit-grid > .col {
-        padding-inline: 0.5rem;
-    }
+    .projects-grid .project-card,
+    .features-grid .feature-card,
+    .services-grid .service-card,
     .howit-grid .how-it-works-step {
-        padding: 20px 16px !important;
-        min-height: 220px;
+        padding: 18px 14px !important;
+        min-height: 200px;
+    }
+    .project-card .icon,
+    .feature-card .feature.icon,
+    .service-card .display-6 {
+        font-size: 1.6rem;
+    }
+    .projects-grid .project-card h3,
+    .features-grid .feature-card h2,
+    .services-grid .service-card h3,
+    .howit-grid h3 {
+        font-size: 1rem;
+    }
+    .projects-grid .project-card p,
+    .features-grid .feature-card p,
+    .services-grid .service-card p,
+    .howit-grid p {
+        font-size: 0.85rem;
     }
     .howit-grid .step-number {
-        font-size: 2.4rem;
+        font-size: 2.3rem;
     }
-    .howit-grid h3 { font-size: 1.05rem; }
-    .howit-grid p { font-size: 0.95rem; }
+    .projects-grid .project-card .small {
+        font-size: 0.7rem;
+    }
 }
+
+@media (max-width: 576px) {
+    .projects-grid,
+    .features-grid,
+    .services-grid,
+    .howit-grid {
+        gap: 8px;
+    }
+    .projects-grid .project-card,
+    .features-grid .feature-card,
+    .services-grid .service-card,
+    .howit-grid .how-it-works-step {
+        padding: 16px 12px !important;
+        min-height: 180px;
+    }
+    .project-card .icon,
+    .feature-card .feature.icon,
+    .service-card .display-6 {
+        font-size: 1.4rem;
+    }
+    .howit-grid .step-number {
+        font-size: 2rem;
+    }
+}
+
 
 /* Privacy Policy & Terms of Service */
 .container.px-5.my-5 {
