@@ -1280,8 +1280,8 @@ footer a.link-light.small:hover {
     background: #020409;
     z-index: 10000;
     pointer-events: none;
-    animation: intro-fade-out 0.8s ease forwards;
-    animation-delay: 2.6s;
+    animation: intro-fade-out 0.9s ease forwards;
+    animation-delay: 3.6s;
 }
 
 .intro-overlay .intro-name {
@@ -1291,7 +1291,7 @@ footer a.link-light.small:hover {
     letter-spacing: 0.45em;
     color: #f7fbff;
     text-align: center;
-    animation: intro-name-reveal 2.4s ease forwards;
+    animation: intro-name-reveal 3.4s ease forwards;
 }
 
 .intro-overlay .intro-name span {
@@ -1303,19 +1303,25 @@ footer a.link-light.small:hover {
     0% {
         opacity: 0;
         filter: blur(18px);
-        letter-spacing: 0.7em;
+        letter-spacing: 0.75em;
     }
-    40% {
+    45% {
         opacity: 1;
         filter: blur(0);
-        letter-spacing: 0.5em;
-        text-shadow: 0 0 24px rgba(57, 231, 95, 0.55);
+        letter-spacing: 0.52em;
+        text-shadow: 0 0 28px rgba(57, 231, 95, 0.6);
+    }
+    70% {
+        opacity: 1;
+        filter: blur(0);
+        letter-spacing: 0.42em;
+        text-shadow: 0 0 38px rgba(57, 231, 95, 0.55);
     }
     100% {
         opacity: 0;
         filter: blur(8px);
-        letter-spacing: 0.3em;
-        text-shadow: 0 0 40px rgba(57, 231, 95, 0.35);
+        letter-spacing: 0.32em;
+        text-shadow: 0 0 48px rgba(57, 231, 95, 0.35);
     }
 }
 

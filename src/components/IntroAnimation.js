@@ -33,7 +33,7 @@ const IntroAnimation = () => {
     const timeout = window.setTimeout(() => {
       setActive(false);
       document.body.classList.remove('intro-locked');
-    }, 3200);
+    }, 4600);
 
     return () => {
       window.clearTimeout(timeout);
