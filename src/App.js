@@ -5,6 +5,7 @@ import PrivacyPolicy from './PrivacyPolicy';
 import TermsOfService from './TermsOfService';
 import Footer from './components/Footer';
 import XBot from './XBot';
+import IntroAnimation from './components/IntroAnimation';
 import logo from './logo.svg';
 import './Web3Theme.css';
 
@@ -38,6 +39,7 @@ function App() {
   return (
     <Router>
       <HashScrollManager />
+      <IntroAnimation />
       <div className="d-flex flex-column min-vh-100">
         <nav className="navbar navbar-expand-lg web3-navbar">
           <div className="container px-5">
