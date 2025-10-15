@@ -1,21 +1,24 @@
 import React, { useEffect } from 'react';
+import VanillaTilt from 'vanilla-tilt';
 
 const Features = () => {
   useEffect(() => {
-    // Initialize tilt if CDN is present
-    try {
-      if (window.VanillaTilt) {
-        window.VanillaTilt.init(document.querySelectorAll('.feature-card'), {
-          max: 8,
-          speed: 400,
-          glare: true,
-          'max-glare': 0.25,
-          scale: 1.02,
-        });
-      }
-    } catch (e) {
-      // ignore if not loaded yet
+    const cards = document.querySelectorAll('.feature-card');
+    if (!cards.length) {
+      return undefined;
     }
+
+    VanillaTilt.init(cards, {
+      max: 8,
+      speed: 400,
+      glare: true,
+      'max-glare': 0.25,
+      scale: 1.02,
+    });
+
+    return () => {
+      cards.forEach((card) => card.vanillaTilt?.destroy());
+    };
   }, []);
 
   return (

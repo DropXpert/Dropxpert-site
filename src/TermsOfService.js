@@ -7,77 +7,96 @@ const TermsOfService = () => {
       <p>Last updated: September 22, 2025</p>
 
       <p>
-        Welcome to X Bot DropXpert ("we", "us", or "our"). We are committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our Chrome extension, X Bot DropXpert (the "Extension").
+        These Terms of Service ("Terms") govern your access to and use of the X Bot DropXpert Chrome extension and the
+        accompanying website (collectively, the "Service"). By installing, accessing, or using the Service you agree to be
+        bound by these Terms and all applicable laws. If you do not agree, you must not use the Service.
       </p>
 
       <h2>1. Acceptance of Terms</h2>
       <p>
-        By accessing and using the X Bot DropXpert Chrome extension (the "Extension") and its associated website, you agree to be bound by these Terms of Service ("Terms"), all applicable laws and regulations, and agree that you are responsible for compliance with any applicable local laws. If you do not agree with any of these terms, you are prohibited from using or accessing this Extension.
+        You confirm that you are at least 18 years old and legally permitted to use the Service. You also agree that your
+        use will comply with these Terms, any other policies we publish, and the rules of the platforms you connect to.
       </p>
 
       <h2>2. Description of Service</h2>
       <p>
-        X Bot DropXpert is a Chrome extension designed to automate certain actions on the Twitter platform, including but not limited to scraping user data, engaging with user profiles (e.g., following, liking), and generating AI-powered replies to tweets. The Extension is intended to assist users in managing and growing their presence on Twitter more efficiently.
+        X Bot DropXpert is a Chrome extension that helps automate certain actions on the Twitter platform, including
+        scraping public user data, engaging with user profiles (e.g., follows, likes), and generating AI-supported replies to
+        public tweets. The Service is designed to streamline community growth and outreach for professional Twitter accounts.
       </p>
 
       <h2>3. Credit System and Purchases</h2>
       <ul>
         <li>
-          <strong>Credit Usage:</strong> The Extension operates on a credit-based system. Certain actions performed by the Extension (e.g., AI-powered replies, starting a scraping task) will consume credits from your account.
+          <strong>Credit Usage:</strong> Specific features, including AI-generated replies and bulk scraping tasks, consume
+          credits from your account balance.
         </li>
         <li>
-          <strong>Credit Purchases:</strong> Credits can be purchased through various packages offered within the Extension or on our website. All credit purchases are final and non-refundable.
+          <strong>Credit Purchases:</strong> Credits are sold in packages via our website or extension. All purchases are
+          final and non-refundable unless required by applicable law.
         </li>
         <li>
-          <strong>Credit Expiration:</strong> Credits may have an expiration date as specified at the time of purchase. Unused credits may expire if not used within the specified period.
+          <strong>Credit Expiration:</strong> Credits may expire if not used within the period communicated at the time of
+          purchase. Expired credits are removed from your account.
         </li>
       </ul>
 
       <h2>4. User Conduct and Responsibilities</h2>
       <ul>
         <li>
-          <strong>Compliance with Twitter Policies:</strong> You are solely responsible for ensuring that your use of the Extension complies with Twitter's Terms of Service and any other applicable policies. We are not responsible for any actions taken against your Twitter account, including but not limited to temporary suspensions or permanent bans, due to your use of the Extension.
+          <strong>Compliance with Twitter Policies:</strong> You are solely responsible for ensuring that your activity complies
+          with Twitter&apos;s Terms of Service, policies, rate limits, and community guidelines. We are not liable for any warnings,
+          restrictions, suspensions, or bans applied to your accounts.
         </li>
         <li>
-          <strong>Responsible Use:</strong> You agree to use the Extension responsibly and ethically. Do not use the Extension for spamming, harassment, or any other activity that violates the rights of others or Twitter's policies.
+          <strong>Responsible Use:</strong> You must not use the Service for spam, harassment, misinformation, or other
+          abusive behaviour. You agree to respect local laws and the rights of third parties when automating actions.
         </li>
         <li>
-          <strong>Account Security:</strong> You are responsible for maintaining the security of your Twitter and Google accounts. We are not liable for any loss or damage arising from your failure to protect your account information.
+          <strong>Account Security:</strong> You are responsible for the security of your Twitter and Google accounts. Keep
+          passwords confidential and maintain appropriate security measures on your devices.
         </li>
       </ul>
 
       <h2>5. Disclaimer of Warranties</h2>
       <p>
-        The Extension is provided on an 'as is' and 'as available' basis. We make no warranties, expressed or implied, and hereby disclaim and negate all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.
+        The Service is provided on an "as is" and "as available" basis without warranties of any kind, either express or
+        implied. We specifically disclaim implied warranties of merchantability, fitness for a particular purpose, and
+        non-infringement. We make no guarantee that the Service will be uninterrupted, error-free, or secure.
       </p>
 
       <h2>6. Limitation of Liability</h2>
       <p>
-        In no event shall X Bot DropXpert or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the Extension, even if X Bot DropXpert or a X Bot DropXpert authorized representative has been notified orally or in writing of the possibility of such damage.
+        To the fullest extent allowed by law, X Bot DropXpert and its contributors will not be liable for any indirect,
+        incidental, special, consequential, or exemplary damages, including loss of profits or data, arising from your use
+        of or inability to use the Service—even if we have been advised of the possibility of such damages.
       </p>
 
       <h2>7. Intellectual Property</h2>
       <p>
-        The Extension and its original content, features, and functionality are and will remain the exclusive property of X Bot DropXpert and its licensors.
+        The Service and its original content, features, and functionality are and will remain the exclusive property of X Bot
+        DropXpert and its licensors. No rights are granted except for the limited license described in these Terms.
       </p>
 
       <h2>8. Changes to Terms</h2>
       <p>
-        We reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material, we will try to provide at least 30 days' notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.
+        We may revise these Terms at any time. Material changes will be communicated through the extension or website.
+        Continued use after changes take effect constitutes acceptance of the updated Terms.
       </p>
 
       <h2>9. Governing Law</h2>
       <p>
-        These Terms shall be governed and construed in accordance with the laws of the jurisdiction where X Bot DropXpert is based, without regard to its conflict of law provisions.
+        These Terms are governed by the laws of the jurisdiction in which X Bot DropXpert is established, without regard to
+        conflict of law provisions.
       </p>
 
       <h2>10. Contact Us</h2>
       <p>
-        If you have any questions about these Terms, please contact us at:
+        If you have questions about these Terms, please contact us at:
         <a href="mailto:dropxpert5@gmail.com" className="d-block mt-1">dropxpert5@gmail.com</a>
       </p>
     </div>
   );
-}
+};
 
 export default TermsOfService;

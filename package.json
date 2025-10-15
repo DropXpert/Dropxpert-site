@@ -12,6 +12,9 @@
     "react-dom": "^19.1.1",
     "react-router-dom": "^7.9.1",
     "react-scripts": "5.0.1",
+    "tsparticles": "^3.9.1",
+    "tsparticles-engine": "^2.12.0",
+    "vanilla-tilt": "^1.8.1",
     "web-vitals": "^2.1.4"
   },
   "scripts": {

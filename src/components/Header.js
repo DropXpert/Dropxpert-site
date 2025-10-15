@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { loadFull } from 'tsparticles';
+import { tsParticles } from 'tsparticles-engine';
 
 const Header = () => {
   const [phraseIndex, setPhraseIndex] = useState(0);
@@ -32,38 +34,56 @@ const Header = () => {
     return () => clearTimeout(timer);
   }, [typedText, deleting, phraseIndex]);
 
-  // tsParticles background via CDN (global window.tsParticles)
+  // tsParticles background via bundled dependency
   useEffect(() => {
+    let isMounted = true;
+
     const initParticles = async () => {
       try {
-        if (window.tsParticles && !document.getElementById('tsparticles-canvas')) {
-          await window.tsParticles.load({
-            id: 'tsparticles',
-            options: {
-              background: { color: 'transparent' },
-              fpsLimit: 60,
-              particles: {
-number: { value: 35, density: { enable: true, area: 900 } },
-                color: { value: ['#5FB3CF', '#A38FDB', '#7BC4A0'] },
-                links: { enable: true, color: '#5FB3CF', opacity: 0.12, width: 1 },
-                move: { enable: true, speed: 0.6, outModes: { default: 'out' } },
-                opacity: { value: 0.5 },
-                size: { value: { min: 1, max: 3 } },
-                shape: { type: 'circle' }
-              },
-              interactivity: {
-                events: { onHover: { enable: true, mode: 'repulse' }, resize: true },
-                modes: { repulse: { distance: 100, duration: 0.4 } }
-              },
-              detectRetina: true
-            }
-          });
+        await loadFull(tsParticles);
+        if (!isMounted) {
+          return;
         }
-      } catch (e) {
-        // Fail silently if CDN not yet loaded
+
+        const existingInstance = tsParticles.dom().find((item) => item.id === 'tsparticles');
+        if (existingInstance) {
+          existingInstance.play();
+          return;
+        }
+
+        await tsParticles.load('tsparticles', {
+          background: { color: 'transparent' },
+          fpsLimit: 60,
+          particles: {
+            number: { value: 35, density: { enable: true, area: 900 } },
+            color: { value: ['#5FB3CF', '#A38FDB', '#7BC4A0'] },
+            links: { enable: true, color: '#5FB3CF', opacity: 0.12, width: 1 },
+            move: { enable: true, speed: 0.6, outModes: { default: 'out' } },
+            opacity: { value: 0.5 },
+            size: { value: { min: 1, max: 3 } },
+            shape: { type: 'circle' }
+          },
+          interactivity: {
+            events: { onHover: { enable: true, mode: 'repulse' }, resize: true },
+            modes: { repulse: { distance: 100, duration: 0.4 } }
+          },
+          detectRetina: true
+        });
+      } catch (error) {
+        // Decorative effect only; safe to ignore initialization failures.
       }
     };
+
     initParticles();
+
+    return () => {
+      isMounted = false;
+      tsParticles.dom().forEach((instance) => {
+        if (instance.id === 'tsparticles') {
+          instance.destroy();
+        }
+      });
+    };
   }, []);
 
   return (

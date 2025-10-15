@@ -15,6 +15,11 @@ root.render(
 
 // Lightweight scroll-reveal animations using IntersectionObserver
 (function initScrollReveal() {
+  if (window.__scrollRevealInitialized) {
+    return;
+  }
+  window.__scrollRevealInitialized = true;
+
   const reveal = (el) => {
     const anim = el.getAttribute('data-animate') || 'fade-up';
     el.classList.add('revealed');
@@ -36,14 +41,23 @@ root.render(
   // Observe initial and future elements
   attach();
   const mo = new MutationObserver(() => attach());
-mo.observe(document.body, { childList: true, subtree: true });
+  mo.observe(document.body, { childList: true, subtree: true });
 })();
 
 // Pointer follower: a smooth glowing dot that chases the cursor
 (function initPointerDot() {
-  const dot = document.createElement('div');
-  dot.className = 'cursor-dot';
-  document.body.appendChild(dot);
+  if (window.__pointerDotInitialized) {
+    return;
+  }
+  window.__pointerDotInitialized = true;
+
+  const existingDot = document.querySelector('.cursor-dot');
+  const dot = existingDot || document.createElement('div');
+
+  if (!existingDot) {
+    dot.className = 'cursor-dot';
+    document.body.appendChild(dot);
+  }
 
   let x = window.innerWidth / 2, y = window.innerHeight / 2;
   let dx = x, dy = y; // dot position with lag
@@ -61,7 +75,9 @@ mo.observe(document.body, { childList: true, subtree: true });
 
   window.addEventListener('pointermove', (e) => onMove(e.clientX, e.clientY), { passive: true });
   window.addEventListener('pointerdown', show, { passive: true });
-  window.addEventListener('pointerup', () => setTimeout(hide, hideDelay), { passive: true });
+  window.addEventListener('pointerup', () => {
+    window.setTimeout(hide, hideDelay);
+  }, { passive: true });
   window.addEventListener('pointercancel', hide, { passive: true });
 
   function raf() {
