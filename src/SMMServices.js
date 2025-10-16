@@ -135,7 +135,7 @@ const SMMServices = () => {
           </div>
 
           <p className="small text-center mt-4" style={{ color: 'var(--text-dark)' }}>
-            Note: Replace <code>Faiziweb3</code>
+          <code>Faiziweb3</code>
           </p>
         </div>
       </section>
