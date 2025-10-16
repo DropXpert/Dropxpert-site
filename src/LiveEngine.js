@@ -12,8 +12,7 @@ const LiveEngine = () => {
                 <span className="engine-chip">Automation Case Study</span>
                 <h1 className="display-5 fw-bolder mb-3">Live Twitter Engagement Engine</h1>
                 <p className="lead fw-normal mb-4">
-                  Production-grade automation that keeps brands visible on X (Twitter) every hour of the day without sounding
-                  robotic. Real-time monitoring, human-quality replies, and strict guardrails deliver respectful automation that converts timing into traction.
+                  A dedicated automation flow that tracks the usernames you care about and replies from your account within seconds, using AI-crafted messages that stay on-brand.
                 </p>
                 <div className="d-flex flex-column flex-sm-row gap-3 justify-content-center">
                   <a className="btn btn-web3-primary btn-lg px-4" href="https://t.me/DropXpert5" target="_blank" rel="noreferrer">
