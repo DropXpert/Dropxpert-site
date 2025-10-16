@@ -6,6 +6,7 @@ import TermsOfService from './TermsOfService';
 import Footer from './components/Footer';
 import XBot from './XBot';
 import LiveEngine from './LiveEngine';
+import SMMServices from './SMMServices';
 import IntroAnimation from './components/IntroAnimation';
 import logo from './logo.svg';
 import './Web3Theme.css';
@@ -72,13 +73,8 @@ function App() {
                   </Link>
                 </li>
                 <li className="nav-item">
-                  <Link className="nav-link web3-nav-link" to="/xbot">
-                    Twitter Bot
-                  </Link>
-                </li>
-                <li className="nav-item">
-                  <Link className="nav-link web3-nav-link" to="/engine">
-                    Live X Tracker
+                  <Link className="nav-link web3-nav-link" to="/smm">
+                    SMM Services
                   </Link>
                 </li>
                 <li className="nav-item">
@@ -98,8 +94,11 @@ function App() {
         <main className="flex-shrink-0">
           <Routes>
             <Route path="/" element={<Home />} />
+            {/* Legacy pages remain routable but hidden from navbar */}
             <Route path="/xbot" element={<XBot />} />
             <Route path="/engine" element={<LiveEngine />} />
+            {/* New SMM services page */}
+            <Route path="/smm" element={<SMMServices />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<TermsOfService />} />
           </Routes>
