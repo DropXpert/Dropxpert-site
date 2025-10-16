@@ -74,14 +74,13 @@ const Projects = () => {
             <div className="project-card h-100">
               <div className="icon"><i className="bi bi-lightning-charge" /></div>
               <h3 className="h5">Live Twitter Engagement Engine</h3>
-              <p className="mb-3">A production automation stack that keeps brands visible on X around the clock with human-sounding replies and tight safety rails.</p>
+              <p className="mb-3">Automation that keeps brands visible on X, blending instant engagement with natural, on-brand replies and carefully tuned safeguards.</p>
               <ul className="project-list mb-3">
-                <li>Monitors 11 priority profiles in real time with Playwright sessions</li>
-                <li>Scores, de-duplicates, and queues fresh tweets for instant action</li>
-                <li>Groq LLM drafting with tuned prompts + resilient fallback copy</li>
-                <li>Daily quotas, probability gates, and auth checks to protect brand voice</li>
+                <li>Tracks priority conversations as they happen</li>
+                <li>Queues smart, ready-to-send responses that match brand tone</li>
+                <li>Built-in guardrails so outreach stays respectful and compliant</li>
               </ul>
-              <div className="mb-3 small text-uppercase text-muted">Automation | AI Copy | Playwright | Observability</div>
+              <div className="mb-3 small text-uppercase text-muted">Automation | AI Copy | Monitoring | Reliability</div>
               <div className="d-flex flex-wrap gap-2">
                 <Link className="btn btn-web3-primary btn-sm" to="/engine">
                   View Case Study

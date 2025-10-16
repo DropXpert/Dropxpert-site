@@ -43,12 +43,12 @@ const LiveEngine = () => {
               </div>
               <h3>Monitoring Core</h3>
               <p>
-                Eleven Playwright-powered headless sessions keep priority profiles live. New tweets surface in seconds, complete with context and author metadata.
+                Always-on listeners keep priority profiles live so new posts surface in seconds, complete with the context your brand needs to respond with confidence.
               </p>
               <ul>
-                <li>Parallel sessions with auto-recovery</li>
-                <li>Per-account JSON config for targeting</li>
-                <li>Screenshot capture for audit trails</li>
+                <li>Resilient watchers that reopen sessions if anything drops</li>
+                <li>Per-account targeting with quick, config-based edits</li>
+                <li>Optional snapshots to review high-impact moments</li>
               </ul>
             </div>
 
@@ -58,12 +58,12 @@ const LiveEngine = () => {
               </div>
               <h3>Smart Triage Queue</h3>
               <p>
-                Every find is scored, de-duplicated, and timestamped before it hits the main account. Operators see what matters first and can adjust priorities live.
+                Every find is scored, de-duplicated, and timestamped before it reaches the main handle. Operators see the right conversations first and can reshuffle priorities on the fly.
               </p>
               <ul>
-                <li>Priority scoring + dedupe pipeline</li>
-                <li>Replay-safe queue with persistence</li>
-                <li>Quotas and cooldowns baked in</li>
+                <li>Smart queue that avoids repeats and keeps a clean history</li>
+                <li>Adjustable priorities for campaigns, launches, or VIPs</li>
+                <li>Built-in pacing so responses never feel spammy</li>
               </ul>
             </div>
 
@@ -73,12 +73,12 @@ const LiveEngine = () => {
               </div>
               <h3>Human-Sounding Replies</h3>
               <p>
-                A Groq LLM, tuned per account, drafts concise responses that respect voice guidelines. If the model is offline, curated fallback copy keeps the cadence.
+                An AI reply module drafts concise responses that respect your voice guidelines. If automation pauses, curated fallback copy keeps the cadence steady.
               </p>
               <ul>
-                <li>Prompt sets per persona + tone</li>
-                <li>Probability gates for opt-out moments</li>
-                <li>Manual override ready when needed</li>
+                <li>Brand-aligned tone presets with quick tweaks</li>
+                <li>Opt-out logic for sensitive or off-brand topics</li>
+                <li>Manual handoff whenever the team wants to jump in</li>
               </ul>
             </div>
           </div>
@@ -92,9 +92,9 @@ const LiveEngine = () => {
               <div className="engine-side-card revealable" data-animate="fade-up">
                 <h3>Safety & Reliability</h3>
                 <ul>
-                  <li>Session health checks before any action posts</li>
-                  <li>Rate limits by day, hour, and per-account probability</li>
-                  <li>Instant failsafe if authentication drops or UI shifts</li>
+                  <li>Health checks before any post is approved</li>
+                  <li>Daily and hourly pacing limits tuned to your playbook</li>
+                  <li>Instant failsafe if access changes or the UI shifts</li>
                 </ul>
                 <p className="mb-0">
                   The engine protects the brand: no double-posts, no spam, and no surprise tone shifts. It acts like a disciplined team member, not a bot.
@@ -105,9 +105,9 @@ const LiveEngine = () => {
               <div className="engine-side-card revealable" data-animate="fade-up" style={{ transitionDelay: '140ms' }}>
                 <h3>Lean Observability</h3>
                 <ul>
-                  <li>Structured logs focused on wins and warnings</li>
-                  <li>JSON config for rapid tuning without redeploys</li>
-                  <li>Snapshots kept for stakeholder reviews</li>
+                  <li>Structured logs that focus on wins and warnings</li>
+                  <li>Configuration-based tuning with no redeploy hassle</li>
+                  <li>Snapshots saved for stakeholder reviews and reporting</li>
                 </ul>
                 <p className="mb-0">
                   Ops teams get clarity instead of noise. You see the high-signal moments—what fired, what skipped, and what to double down on next.
@@ -125,12 +125,12 @@ const LiveEngine = () => {
             <p className="lead">Every layer is chosen so the engine runs for months with minimal babysitting.</p>
           </div>
           <div className="engine-stack revealable" data-animate="fade-up">
-            <span>Playwright Headless Sessions</span>
-            <span>Groq LLM (prompt tuned per account)</span>
-            <span>Node.js + Express Orchestration</span>
-            <span>Persistent Queue + JSON Config</span>
-            <span>Telegram & Email Alerts</span>
-            <span>Dockerized Worker Fleet</span>
+            <span>Real-time conversation listeners</span>
+            <span>AI reply layer with brand presets</span>
+            <span>Orchestration and pacing controls</span>
+            <span>Config-driven targeting system</span>
+            <span>Alerting & recovery hooks</span>
+            <span>Deployment-ready worker fleet</span>
           </div>
         </div>
       </section>
