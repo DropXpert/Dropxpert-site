@@ -5,6 +5,7 @@ import PrivacyPolicy from './PrivacyPolicy';
 import TermsOfService from './TermsOfService';
 import Footer from './components/Footer';
 import XBot from './XBot';
+import LiveEngine from './LiveEngine';
 import IntroAnimation from './components/IntroAnimation';
 import logo from './logo.svg';
 import './Web3Theme.css';
@@ -76,6 +77,11 @@ function App() {
                   </Link>
                 </li>
                 <li className="nav-item">
+                  <Link className="nav-link web3-nav-link" to="/engine">
+                    Engagement Engine
+                  </Link>
+                </li>
+                <li className="nav-item">
                   <Link className="nav-link web3-nav-link" to="/#contact">
                     Contact
                   </Link>
@@ -93,6 +99,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/xbot" element={<XBot />} />
+            <Route path="/engine" element={<LiveEngine />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<TermsOfService />} />
           </Routes>

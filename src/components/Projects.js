@@ -82,7 +82,10 @@ const Projects = () => {
                 <li>Daily quotas, probability gates, and auth checks to protect brand voice</li>
               </ul>
               <div className="mb-3 small text-uppercase text-muted">Automation | AI Copy | Playwright | Observability</div>
-              <div className="d-flex gap-2">
+              <div className="d-flex flex-wrap gap-2">
+                <Link className="btn btn-web3-primary btn-sm" to="/engine">
+                  View Case Study
+                </Link>
                 <a className="btn btn-web3-secondary btn-sm" href="https://t.me/DropXpert5" target="_blank" rel="noreferrer">
                   <i className="bi bi-telegram me-1" />Buy via Telegram
                 </a>
