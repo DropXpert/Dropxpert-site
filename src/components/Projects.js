@@ -69,8 +69,29 @@ const Projects = () => {
             </div>
           </div>
 
-          {/* More projects soon */}
+          {/* Live Twitter Engagement Engine */}
           <div className="col mb-5 revealable" data-animate="fade-up" style={{ transitionDelay: '240ms' }}>
+            <div className="project-card h-100">
+              <div className="icon"><i className="bi bi-lightning-charge" /></div>
+              <h3 className="h5">Live Twitter Engagement Engine</h3>
+              <p className="mb-3">A production automation stack that keeps brands visible on X around the clock with human-sounding replies and tight safety rails.</p>
+              <ul className="project-list mb-3">
+                <li>Monitors 11 priority profiles in real time with Playwright sessions</li>
+                <li>Scores, de-duplicates, and queues fresh tweets for instant action</li>
+                <li>Groq LLM drafting with tuned prompts + resilient fallback copy</li>
+                <li>Daily quotas, probability gates, and auth checks to protect brand voice</li>
+              </ul>
+              <div className="mb-3 small text-uppercase text-muted">Automation | AI Copy | Playwright | Observability</div>
+              <div className="d-flex gap-2">
+                <a className="btn btn-web3-secondary btn-sm" href="https://t.me/DropXpert5" target="_blank" rel="noreferrer">
+                  <i className="bi bi-telegram me-1" />Buy via Telegram
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* More projects soon */}
+          <div className="col mb-5 revealable" data-animate="fade-up" style={{ transitionDelay: '360ms' }}>
             <div className="project-card h-100">
               <div className="icon"><i className="bi bi-stars" /></div>
               <h3 className="h5">More projects soon</h3>
