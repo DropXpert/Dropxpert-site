@@ -15,7 +15,7 @@ const SMMServices = () => {
                 </p>
                 <div className="d-flex flex-column flex-sm-row gap-3 justify-content-center">
                   {/* IMPORTANT: do not hardcode the real Telegram handle */}
-                  <a className="btn btn-web3-primary btn-lg px-4" href="https://t.me/YOUR_TELEGRAM" target="_blank" rel="noreferrer">
+                  <a className="btn btn-web3-primary btn-lg px-4" href="https://t.me/faiziweb3" target="_blank" rel="noreferrer">
                     <i className="bi bi-telegram me-2" />
                     Contact on Telegram
                   </a>
@@ -99,7 +99,7 @@ const SMMServices = () => {
                   <li>Drip delivery options</li>
                   <li>Refill on selected tiers</li>
                 </ul>
-                <a className="btn btn-web3-primary" href="https://t.me/YOUR_TELEGRAM" target="_blank" rel="noreferrer">
+                <a className="btn btn-web3-primary" href="https://t.me/faiziweb3" target="_blank" rel="noreferrer">
                   Get via Telegram
                 </a>
               </div>
@@ -113,7 +113,7 @@ const SMMServices = () => {
                   <li>Custom mixes per post</li>
                   <li>Safe pacing</li>
                 </ul>
-                <a className="btn btn-web3-primary" href="https://t.me/YOUR_TELEGRAM" target="_blank" rel="noreferrer">
+                <a className="btn btn-web3-primary" href="https://t.me/faiziweb3" target="_blank" rel="noreferrer">
                   Get via Telegram
                 </a>
               </div>
@@ -127,7 +127,7 @@ const SMMServices = () => {
                   <li>Bookmarks for signal</li>
                   <li>Bundles available</li>
                 </ul>
-                <a className="btn btn-web3-primary" href="https://t.me/YOUR_TELEGRAM" target="_blank" rel="noreferrer">
+                <a className="btn btn-web3-primary" href="https://t.me/faiziweb3" target="_blank" rel="noreferrer">
                   Get via Telegram
                 </a>
               </div>
@@ -135,7 +135,7 @@ const SMMServices = () => {
           </div>
 
           <p className="small text-center mt-4" style={{ color: 'var(--text-dark)' }}>
-            Note: Replace <code>YOUR_TELEGRAM</code> with your actual Telegram username in the code. We did not add your real handle as requested.
+            Note: Replace <code>Faiziweb3</code>
           </p>
         </div>
       </section>
