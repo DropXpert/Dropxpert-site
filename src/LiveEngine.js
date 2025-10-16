@@ -12,7 +12,7 @@ const LiveEngine = () => {
                 <span className="engine-chip">Automation Case Study</span>
                 <h1 className="display-5 fw-bolder mb-3">Live Twitter Engagement Engine</h1>
                 <p className="lead fw-normal mb-4">
-                  A dedicated automation flow that tracks the usernames you care about and replies from your account within seconds, using AI-crafted messages that stay on-brand.
+                 Instantly engage with your target audience! Our cutting-edge AI feature tracks your chosen Twitter username 24/7, automatically delivering smart, tailored replies from your account the moment they post. Stay connected, boost engagement, and never miss a beat!
                 </p>
                 <div className="d-flex flex-column flex-sm-row gap-3 justify-content-center">
                   <a className="btn btn-web3-primary btn-lg px-4" href="https://t.me/DropXpert5" target="_blank" rel="noreferrer">
