@@ -1,7 +1,16 @@
 import React from 'react';
 import Contact from './components/Contact';
+import { usePageMeta } from './seo';
 
 const LiveEngine = () => {
+  usePageMeta({
+    title: 'Live Twitter Engagement Engine | DropXpert',
+    description:
+      'Always-on monitoring with AI-crafted replies to keep your brand present, on-message, and safely automated on Twitter/X.',
+    canonical: '/engine',
+    structuredData: {},
+  });
+
   return (
     <>
       <section className="web3-header py-5 position-relative engine-hero">
@@ -155,3 +164,4 @@ const LiveEngine = () => {
 };
 
 export default LiveEngine;
+

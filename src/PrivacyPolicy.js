@@ -1,6 +1,13 @@
 import React from 'react';
+import { usePageMeta } from './seo';
 
 const PrivacyPolicy = () => {
+  usePageMeta({
+    title: 'Privacy Policy | DropXpert',
+    description: 'Privacy policy for X Bot DropXpert Chrome extension and website.',
+    canonical: '/privacy',
+    structuredData: {},
+  });
   return (
     <div className="container px-5 my-5">
       <h1>Privacy Policy for X Bot DropXpert</h1>

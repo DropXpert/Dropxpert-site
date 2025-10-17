@@ -1,6 +1,14 @@
 import React from 'react';
+import { usePageMeta } from './seo';
 
 const SMMServices = () => {
+  usePageMeta({
+    title: 'SMM Services for Twitter | DropXpert',
+    description:
+      'Followers, likes, comments, views, retweets, and bookmarks - fast delivery, stable quality, dashboard updates on request.',
+    canonical: '/smm',
+    structuredData: {},
+  });
   return (
     <>
       <section className="web3-header py-5 position-relative" id="smm-hero">
@@ -11,7 +19,7 @@ const SMMServices = () => {
                 <span className="project-badge">Twitter / X Growth</span>
                 <h1 className="display-5 fw-bolder mb-3">SMM Services for Twitter</h1>
                 <p className="lead fw-normal mb-4">
-                  Followers, likes, comments, views, retweets, bookmarks — fast delivery, stable quality, dashboard updates on request.
+                  Followers, likes, comments, views, retweets, and bookmarks - fast delivery, stable quality, dashboard updates on request.
                 </p>
                 <div className="d-flex flex-column flex-sm-row gap-3 justify-content-center">
                   {/* IMPORTANT: do not hardcode the real Telegram handle */}
@@ -144,4 +152,3 @@ const SMMServices = () => {
 };
 
 export default SMMServices;
-

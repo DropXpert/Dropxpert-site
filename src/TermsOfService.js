@@ -1,6 +1,13 @@
 import React from 'react';
+import { usePageMeta } from './seo';
 
 const TermsOfService = () => {
+  usePageMeta({
+    title: 'Terms of Service | DropXpert',
+    description: 'Terms governing usage of the X Bot DropXpert extension and website.',
+    canonical: '/terms',
+    structuredData: {},
+  });
   return (
     <div className="container px-5 my-5">
       <h1>Terms of Service for X Bot DropXpert</h1>
@@ -45,7 +52,7 @@ const TermsOfService = () => {
       <ul>
         <li>
           <strong>Compliance with Twitter Policies:</strong> You are solely responsible for ensuring that your activity complies
-          with Twitter&apos;s Terms of Service, policies, rate limits, and community guidelines. We are not liable for any warnings,
+          with Twitter's Terms of Service, policies, rate limits, and community guidelines. We are not liable for any warnings,
           restrictions, suspensions, or bans applied to your accounts.
         </li>
         <li>
@@ -69,7 +76,7 @@ const TermsOfService = () => {
       <p>
         To the fullest extent allowed by law, X Bot DropXpert and its contributors will not be liable for any indirect,
         incidental, special, consequential, or exemplary damages, including loss of profits or data, arising from your use
-        of or inability to use the Service—even if we have been advised of the possibility of such damages.
+        of or inability to use the Serviceâ€”even if we have been advised of the possibility of such damages.
       </p>
 
       <h2>7. Intellectual Property</h2>
@@ -100,3 +107,4 @@ const TermsOfService = () => {
 };
 
 export default TermsOfService;
+
