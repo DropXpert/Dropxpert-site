@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy | DropXpert</title>
+    <meta name="description" content="Privacy policy for X Bot DropXpert Chrome extension and website." />
+    <link rel="canonical" href="https://faizidx.in/privacy" />
+    <meta property="og:title" content="Privacy Policy | DropXpert" />
+    <meta property="og:description" content="Privacy policy for X Bot DropXpert Chrome extension and website." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://faizidx.in/privacy" />
+    <meta property="og:image" content="https://faizidx.in/header.PNG" />
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Privacy Policy | DropXpert" />
+    <meta property="twitter:description" content="Privacy policy for X Bot DropXpert Chrome extension and website." />
+    <meta property="twitter:image" content="https://faizidx.in/header.PNG" />
+  </head>
+  <body>
+    <noscript>
+      <style>
+        .noscript-fallback{max-width:760px;margin:3rem auto;padding:1.25rem 1.5rem;border:1px solid #e5e7eb;border-radius:12px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;color:#111}.noscript-fallback h1{font-size:1.5rem;margin:0 0 .5rem}.noscript-fallback p{margin:.5rem 0 1rem;color:#374151}.noscript-fallback ul{margin:0;padding-left:1.25rem}
+      </style>
+      <div class="noscript-fallback">
+        <h1>Privacy Policy</h1>
+        <p>Our privacy practices for the website and extension.</p>
+        <ul>
+          <li>Email: <a href="mailto:dropxpert5@gmail.com">dropxpert5@gmail.com</a></li>
+          <li>Telegram: <a href="https://t.me/faiziweb3" rel="noreferrer">@faiziweb3</a></li>
+        </ul>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script>
+      (function(){
+        function load() {
+          fetch('/asset-manifest.json').then(function(r){return r.json()}).then(function(m){
+            var files = m.files || {};
+            var entry = m.entrypoints || [];
+            if (files['main.css']) {
+              var l = document.createElement('link'); l.rel='stylesheet'; l.href=files['main.css']; document.head.appendChild(l);
+            }
+            entry.forEach(function(src){ var s=document.createElement('script'); s.src=src; s.defer=true; document.body.appendChild(s); });
+          }).catch(function(){});
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+      })();
+    </script>
+  </body>
+</html>
+
