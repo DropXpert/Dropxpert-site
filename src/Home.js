@@ -4,6 +4,7 @@ import './Faizi.css';
 
 import Ferrofluid from './components/reactbits/Ferrofluid';
 import LiquidNav from './components/reactbits/LiquidNav';
+import EnterGate from './components/reactbits/EnterGate';
 import BlurText from './components/reactbits/BlurText';
 import ClickSpark from './components/reactbits/ClickSpark';
 import FadeContent from './components/reactbits/FadeContent';
@@ -31,6 +32,7 @@ const SOCIAL_LINKS = [
   { label: 'Telegram', href: 'https://t.me/faiziweb3' },
   { label: '@faizionweb3', href: 'https://x.com/faizionweb3' },
   { label: 'GitHub', href: 'https://github.com/dropxpert' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/faizidx/' },
 ];
 
 const STATS = [
@@ -106,6 +108,25 @@ const Home = () => {
   const [activeSection, setActiveSection] = useState('#hero');
   const [isMobile, setIsMobile] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [entered, setEntered] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    return window.sessionStorage?.getItem('faizi_entered') === '1';
+  });
+
+  // Lock page scroll while the enter gate is up.
+  useEffect(() => {
+    if (entered) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [entered]);
+
+  const handleEnter = () => {
+    window.sessionStorage?.setItem('faizi_entered', '1');
+    setEntered(true);
+  };
 
   usePageMeta({
     title: 'Faizi | Founder · Developer · Web3 Builder',
@@ -120,6 +141,7 @@ const Home = () => {
         'https://t.me/faiziweb3',
         'https://x.com/faizionweb3',
         'https://github.com/dropxpert',
+        'https://www.linkedin.com/in/faizidx/',
         'https://authidex.com',
         'https://xcrowhub.com',
         'https://sphericalguild.space',
@@ -181,6 +203,8 @@ const Home = () => {
       sparkCount={10}
       duration={380}
     >
+      {!entered && <EnterGate onEnter={handleEnter} />}
+
       <div className="faizi-site">
         <div className="faizi-scroll-progress" aria-hidden="true">
           <span style={{ transform: `scaleX(${scrollProgress})` }} />
