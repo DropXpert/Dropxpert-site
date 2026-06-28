@@ -1,0 +1,301 @@
+---
+pid: 10168
+cwd: "C:\Users\faiz_\Desktop\All\Dropxpert-site"
+command: "cd \"C:\\Users\\faiz_\\Desktop\\All\\Dropxpert-site\"; npm test -- --watchAll=false 2>&1"
+started_at: 2026-06-25T06:16:48.388Z
+running_for_ms: 2385009  
+---
+npm warn Unknown cli config "--watchAll". This will stop working in the next major version of npm.
+
+> website@0.1.0 test
+> react-scripts test
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+
+FAIL src/App.test.js
+  ● Test suite failed to run
+
+    Jest encountered an unexpected token
+
+    Jest failed to parse a file. This happens e.g. when your code or its dependencies use non-standard JavaScript syntax, or when Jest is not configured to support such syntax.
+
+    Out of the box Jest supports Babel, which will be used to transform your files into valid JS based on your Babel configuration.
+
+    By default "node_modules" folder is ignored by transformers.
+
+    Here's what you can do:
+     • If you are trying to use ECMAScript Modules, see https://jestjs.io/docs/ecmascript-modules for how to enable it.
+     • If you are trying to use TypeScript, see https://jestjs.io/docs/getting-started#using-typescript
+     • To have some of your "node_modules" files transformed, you can specify a custom "transformIgnorePatterns" in your config.
+     • If you need a custom transformation specify a "transform" option in your config.
+     • If you simply want to mock your non-JS modules (e.g. binary assets) you can stub them out with the "moduleNameMapper" config option.
+
+    You'll find more details and examples of these config options in the docs:
+    https://jestjs.io/docs/configuration
+    For information about custom transformations, see:
+    https://jestjs.io/docs/code-transformation
+
+    Details:
+
+    C:\Users\faiz_\Desktop\All\Dropxpert-site\node_modules\ogl\src\index.js:2
+    export { Geometry } from './core/Geometry.js';
+    ^^^^^^
+
+    SyntaxError: Unexpected token 'export'
+
+    > 1 | import { Renderer, Program, Mesh, Color, Triangle } from 'ogl';
+        | ^
+      2 | import { useEffect, useRef } from 'react';
+      3 |
+      4 | import './Aurora.css';
+
+      at Runtime.createScriptFromCode (node_modules/jest-runtime/build/index.js:1728:14)
+      at Object.<anonymous> (src/components/reactbits/Aurora.jsx:1:1)
+      at Object.<anonymous> (src/Home.js:5:1)
+      at Object.<anonymous> (src/App.test.js:2:1)
+      at TestScheduler.scheduleTests (node_modules/@jest/core/build/TestScheduler.js:333:13)
+      at runJest (node_modules/@jest/core/build/runJest.js:404:19)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        4.809 s
+Ran all test suites related to changed files.
+
+FAIL src/App.test.js
+  ● Test suite failed to run
+
+    Jest encountered an unexpected token
+
+    Jest failed to parse a file. This happens e.g. when your code or its dependencies use non-standard JavaScript syntax, or when Jest is not configured to support such syntax.
+
+    Out of the box Jest supports Babel, which will be used to transform your files into valid JS based on your Babel configuration.
+
+    By default "node_modules" folder is ignored by transformers.
+
+    Here's what you can do:
+     • If you are trying to use ECMAScript Modules, see https://jestjs.io/docs/ecmascript-modules for how to enable it.
+     • If you are trying to use TypeScript, see https://jestjs.io/docs/getting-started#using-typescript
+     • To have some of your "node_modules" files transformed, you can specify a custom "transformIgnorePatterns" in your config.
+     • If you need a custom transformation specify a "transform" option in your config.
+     • If you simply want to mock your non-JS modules (e.g. binary assets) you can stub them out with the "moduleNameMapper" config option.
+
+    You'll find more details and examples of these config options in the docs:
+    https://jestjs.io/docs/configuration
+    For information about custom transformations, see:
+    https://jestjs.io/docs/code-transformation
+
+    Details:
+
+    C:\Users\faiz_\Desktop\All\Dropxpert-site\node_modules\gsap\ScrollTrigger.js:11
+    import { Observer, _getTarget, _vertical, _horizontal, _scrollers, _proxies, _getScrollFunc, _getProxyProp, _getVelocityProp } from "./Observer.js";
+    ^^^^^^
+
+    SyntaxError: Cannot use import statement outside a module
+
+      1 | import { useRef, useEffect } from 'react';
+      2 | import { gsap } from 'gsap';
+    > 3 | import { ScrollTrigger } from 'gsap/ScrollTrigger';
+        | ^
+      4 |
+      5 | gsap.registerPlugin(ScrollTrigger);
+      6 |
+
+      at Runtime.createScriptFromCode (node_modules/jest-runtime/build/index.js:1728:14)
+      at Object.<anonymous> (src/components/reactbits/FadeContent.jsx:3:1)
+      at Object.<anonymous> (src/Home.js:12:1)
+      at Object.<anonymous> (src/App.test.js:2:1)
+      at TestScheduler.scheduleTests (node_modules/@jest/core/build/TestScheduler.js:333:13)
+      at runJest (node_modules/@jest/core/build/runJest.js:404:19)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        1.088 s
+Ran all test suites related to changed files.
+  console.error
+    In HTML, <div> cannot be a descendant of <p>.
+    This will cause a hydration error.
+    
+      <Home>
+        <div className="faizi-site">
+          <div>
+          <header>
+          <main className="faizi-main">
+            <section id="hero" className="faizi-sect...">
+              <div className="faizi-hero">
+                <div className="faizi-hero...">
+                  <span>
+                  <h1>
+                  <div>
+    >             <p className="faizi-hero__tagline">
+                    <GradientText colors={[...]} animationSpeed={6}>
+                      <motion.div className={"animated..."} onMouseEnter={function} onMouseLeave={function}>
+                        <div className={"animated..."} onMouseEnter={function} onMouseLeave={function} style={{}} ...>
+                          <motion.div className="text-content" style={{...}}>
+    >                       <div
+    >                         className="text-content"
+    >                         style={{backgroundImage:"linear-gra...",backgroundSize:"300% 100%",backgroundRepeat:"repeat", ...}}
+    >                         ref={function}
+    >                       >
+                    ...
+                  ...
+                ...
+            ...
+
+      3 |
+      4 | test('renders hero and project links', () => {
+    > 5 |   render(<Home />);
+        |         ^
+      6 |   expect(screen.getByText(/Faizi/i)).toBeInTheDocument();
+      7 |   expect(screen.getByText(/authidex\.com/i)).toBeInTheDocument();
+      8 |   expect(screen.getByText(/xcrowhub\.com/i)).toBeInTheDocument();
+
+      at validateDOMNesting (node_modules/react-dom/cjs/react-dom-client.development.js:2605:19)
+      at completeWork (node_modules/react-dom/cjs/react-dom-client.development.js:12556:15)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+      at completeUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:17777:19)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:17658:11)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:17450:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:16504:11)
+      at performWorkOnRootViaSchedulerTask (node_modules/react-dom/cjs/react-dom-client.development.js:18957:7)
+      at flushActQueue (node_modules/react/cjs/react.development.js:590:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:884:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:190:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:292:10)
+      at Object.<anonymous> (src/App.test.js:5:9)
+      at TestScheduler.scheduleTests (node_modules/@jest/core/build/TestScheduler.js:333:13)
+      at runJest (node_modules/@jest/core/build/runJest.js:404:19)
+
+  console.error
+    <p> cannot contain a nested <div>.
+    See this log for the ancestor stack trace.
+
+      3 |
+      4 | test('renders hero and project links', () => {
+    > 5 |   render(<Home />);
+        |         ^
+      6 |   expect(screen.getByText(/Faizi/i)).toBeInTheDocument();
+      7 |   expect(screen.getByText(/authidex\.com/i)).toBeInTheDocument();
+      8 |   expect(screen.getByText(/xcrowhub\.com/i)).toBeInTheDocument();
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:2618:21
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+      at validateDOMNesting (node_modules/react-dom/cjs/react-dom-client.development.js:2617:11)
+      at completeWork (node_modules/react-dom/cjs/react-dom-client.development.js:12556:15)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+      at completeUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:17777:19)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:17658:11)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:17450:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:16504:11)
+      at performWorkOnRootViaSchedulerTask (node_modules/react-dom/cjs/react-dom-client.development.js:18957:7)
+      at flushActQueue (node_modules/react/cjs/react.development.js:590:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:884:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:190:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:292:10)
+      at Object.<anonymous> (src/App.test.js:5:9)
+      at TestScheduler.scheduleTests (node_modules/@jest/core/build/TestScheduler.js:333:13)
+      at runJest (node_modules/@jest/core/build/runJest.js:404:19)
+
+
+FAIL src/App.test.js
+  × renders hero and project links (596 ms)
+
+  ● renders hero and project links
+
+    AggregateError:
+
+      3 |
+      4 | test('renders hero and project links', () => {
+    > 5 |   render(<Home />);
+        |         ^
+      6 |   expect(screen.getByText(/Faizi/i)).toBeInTheDocument();
+      7 |   expect(screen.getByText(/authidex\.com/i)).toBeInTheDocument();
+      8 |   expect(screen.getByText(/xcrowhub\.com/i)).toBeInTheDocument();
+
+      at aggregateErrors (node_modules/react/cjs/react.development.js:551:11)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:897:24)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:190:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:292:10)
+      at Object.<anonymous> (src/App.test.js:5:9)
+      at TestScheduler.scheduleTests (node_modules/@jest/core/build/TestScheduler.js:333:13)
+      at runJest (node_modules/@jest/core/build/runJest.js:404:19)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.621 s
+Ran all test suites related to changed files.
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+
+FAIL src/App.test.js
+  × renders hero and project links (598 ms)
+
+  ● renders hero and project links
+
+    AggregateError:
+
+      3 |
+      4 | test('renders hero and project links', () => {
+    > 5 |   render(<Home />);
+        |         ^
+      6 |   expect(screen.getByText(/Faizi/i)).toBeInTheDocument();
+      7 |   expect(screen.getByText(/authidex\.com/i)).toBeInTheDocument();
+      8 |   expect(screen.getByText(/xcrowhub\.com/i)).toBeInTheDocument();
+
+      at aggregateErrors (node_modules/react/cjs/react.development.js:551:11)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:897:24)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:190:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:292:10)
+      at Object.<anonymous> (src/App.test.js:5:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        5.137 s
+Ran all test suites related to changed files.
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+
+FAIL src/App.test.js
+  × renders hero and project links (583 ms)
+
+  ● renders hero and project links
+
+    AggregateError:
+
+      3 |
+      4 | test('renders hero and project links', () => {
+    > 5 |   render(<Home />);
+        |         ^
+      6 |   expect(screen.getByText(/Faizi/i)).toBeInTheDocument();
+      7 |   expect(screen.getByText(/authidex\.com/i)).toBeInTheDocument();
+      8 |   expect(screen.getByText(/xcrowhub\.com/i)).toBeInTheDocument();
+
+      at aggregateErrors (node_modules/react/cjs/react.development.js:551:11)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:897:24)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:190:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:292:10)
+      at Object.<anonymous> (src/App.test.js:5:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        4.805 s
+Ran all test suites related to changed files.
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+PASS src/App.test.js
+
+  √ renders the app shell (40 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        4.071 s
+Ran all test suites related to changed files.
