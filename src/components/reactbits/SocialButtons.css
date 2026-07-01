@@ -1,0 +1,186 @@
+.social-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  padding-top: 0.5rem;
+}
+
+.social-light-button__btn {
+  position: relative;
+  height: 160px;
+  display: flex;
+  align-items: flex-end;
+  outline: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.social-light-button__holder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 88px;
+  width: 88px;
+  background-color: #0a0a0a;
+  border-radius: 8px;
+  color: #71717a;
+  font-weight: 700;
+  transition: 300ms;
+  outline: #3f3f46 2px solid;
+  outline-offset: 0;
+}
+
+.social-light-button__holder p {
+  margin: 0;
+  font-size: 0.7rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.social-light-button__holder svg {
+  height: 34px;
+  width: 34px;
+  fill: #71717a;
+  transition: 300ms;
+}
+
+.social-light-button__light-holder {
+  position: absolute;
+  height: 160px;
+  width: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.social-light-button__dot {
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  background-color: #0a0a0a;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.social-light-button__light {
+  position: absolute;
+  top: 0;
+  width: 160px;
+  height: 160px;
+  clip-path: polygon(50% 0%, 25% 100%, 75% 100%);
+  background: transparent;
+  transition: background 300ms ease;
+}
+
+.social-light-button__btn:hover .social-light-button__holder svg,
+.social-light-button__btn:focus-visible .social-light-button__holder svg {
+  fill: var(--accent);
+}
+
+.social-light-button__btn:hover .social-light-button__holder,
+.social-light-button__btn:focus-visible .social-light-button__holder {
+  color: var(--accent);
+  outline: var(--accent) 2px solid;
+  outline-offset: 2px;
+}
+
+.social-light-button__btn:hover .social-light-button__light,
+.social-light-button__btn:focus-visible .social-light-button__light {
+  background: linear-gradient(
+    180deg,
+    var(--accent) 0%,
+    rgba(255, 255, 255, 0) 75%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+@media (max-width: 768px) {
+  .social-buttons {
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .social-light-button__btn {
+    height: 108px;
+  }
+
+  .social-light-button__holder {
+    height: 58px;
+    width: 58px;
+  }
+
+  .social-light-button__holder svg {
+    height: 22px;
+    width: 22px;
+  }
+
+  .social-light-button__holder p {
+    font-size: 0.55rem;
+  }
+
+  .social-light-button__light-holder {
+    height: 108px;
+    width: 58px;
+  }
+
+  .social-light-button__light {
+    width: 108px;
+    height: 108px;
+  }
+
+  .social-light-button__dot {
+    width: 7px;
+    height: 7px;
+  }
+}
+
+@media (max-width: 420px) {
+  .social-buttons {
+    gap: 0.4rem;
+  }
+
+  .social-light-button__btn {
+    height: 96px;
+  }
+
+  .social-light-button__holder {
+    height: 50px;
+    width: 50px;
+  }
+
+  .social-light-button__holder svg {
+    height: 18px;
+    width: 18px;
+  }
+
+  .social-light-button__holder p {
+    font-size: 0.5rem;
+  }
+
+  .social-light-button__light-holder {
+    height: 96px;
+    width: 50px;
+  }
+
+  .social-light-button__light {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-light-button__holder,
+  .social-light-button__holder svg,
+  .social-light-button__light {
+    transition: none;
+  }
+}

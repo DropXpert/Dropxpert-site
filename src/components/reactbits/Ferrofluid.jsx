@@ -210,6 +210,8 @@ const Ferrofluid = ({
 }) => {
   const containerRef = useRef(null);
   const rafRef = useRef(null);
+  const pausedRef = useRef(paused);
+  const startLoopRef = useRef(null);
   const programRef = useRef(null);
   const meshRef = useRef(null);
   const geometryRef = useRef(null);
@@ -218,13 +220,26 @@ const Ferrofluid = ({
   const lastTimeRef = useRef(0);
 
   useEffect(() => {
+    pausedRef.current = paused;
+    if (paused) {
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    } else {
+      startLoopRef.current?.();
+    }
+  }, [paused]);
+
+  useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
+    const resolvedDpr = dpr ?? (typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 1.5) : 1);
     const renderer = new Renderer({
-      dpr: dpr ?? (typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1),
+      dpr: resolvedDpr,
       alpha: true,
-      antialias: true
+      antialias: resolvedDpr <= 1.25
     });
     rendererRef.current = renderer;
     const gl = renderer.gl;
@@ -299,6 +314,11 @@ const Ferrofluid = ({
     }
 
     const loop = t => {
+      if (pausedRef.current) {
+        rafRef.current = null;
+        return;
+      }
+
       rafRef.current = requestAnimationFrame(loop);
       uniforms.iTime.value = t * 0.001;
       if (mouseDampening > 0) {
@@ -315,7 +335,7 @@ const Ferrofluid = ({
       } else {
         lastTimeRef.current = t;
       }
-      if (!paused && programRef.current && meshRef.current) {
+      if (programRef.current && meshRef.current) {
         try {
           renderer.render({ scene: meshRef.current });
         } catch (e) {
@@ -323,9 +343,18 @@ const Ferrofluid = ({
         }
       }
     };
-    rafRef.current = requestAnimationFrame(loop);
+
+    const startLoop = () => {
+      if (!rafRef.current && !pausedRef.current) {
+        rafRef.current = requestAnimationFrame(loop);
+      }
+    };
+
+    startLoopRef.current = startLoop;
+    startLoop();
 
     return () => {
+      startLoopRef.current = null;
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       if (mouseInteraction) canvas.removeEventListener('pointermove', onPointerMove);
       ro.disconnect();
@@ -349,7 +378,6 @@ const Ferrofluid = ({
     };
   }, [
     dpr,
-    paused,
     colors,
     speed,
     scale,

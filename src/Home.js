@@ -2,17 +2,19 @@ import React, { useEffect, useState } from 'react';
 import { usePageMeta } from './seo';
 import './Faizi.css';
 
-import Ferrofluid from './components/reactbits/Ferrofluid';
+import StarfieldBackground from './components/reactbits/StarfieldBackground';
 import LiquidNav from './components/reactbits/LiquidNav';
 import EnterGate from './components/reactbits/EnterGate';
 import BlurText from './components/reactbits/BlurText';
 import ClickSpark from './components/reactbits/ClickSpark';
 import FadeContent from './components/reactbits/FadeContent';
-import TrueFocus from './components/reactbits/TrueFocus';
+
 import CountUp from './components/reactbits/CountUp';
 import SpotlightCard from './components/reactbits/SpotlightCard';
-import Magnet from './components/reactbits/Magnet';
+import FancyActionButton from './components/reactbits/FancyActionButton';
 import ScrollVelocity from './components/reactbits/ScrollVelocity';
+import SocialButtons from './components/reactbits/SocialButtons';
+import ProfileFlipCard from './components/reactbits/ProfileFlipCard';
 
 import profileImage from './pfp.png';
 import authidexLogo from './mainlogo.png';
@@ -29,10 +31,10 @@ const NAV_ITEMS = [
 const PROJECT_HREFS = ['#authidex', '#xcrowhub', '#sphericalguild'];
 
 const SOCIAL_LINKS = [
-  { label: 'Telegram', href: 'https://t.me/faiziweb3' },
-  { label: '@faizionweb3', href: 'https://x.com/faizionweb3' },
-  { label: 'GitHub', href: 'https://github.com/dropxpert' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/faizidx/' },
+  { label: 'Telegram', handle: '@faiziweb3', href: 'https://t.me/faiziweb3', icon: 'telegram' },
+  { label: 'X', handle: '@faizionweb3', href: 'https://x.com/faizionweb3', icon: 'x' },
+  { label: 'GitHub', handle: 'dropxpert', href: 'https://github.com/dropxpert', icon: 'github' },
+  { label: 'LinkedIn', handle: 'faizidx', href: 'https://www.linkedin.com/in/faizidx/', icon: 'linkedin' },
 ];
 
 const STATS = [
@@ -113,6 +115,7 @@ const Home = () => {
     return window.sessionStorage?.getItem('faizi_entered') === '1';
   });
 
+
   // Lock page scroll while the enter gate is up.
   useEffect(() => {
     if (entered) return undefined;
@@ -156,6 +159,8 @@ const Home = () => {
     mobileQuery.addEventListener('change', updateMobile);
     return () => mobileQuery.removeEventListener('change', updateMobile);
   }, []);
+
+
 
   useEffect(() => {
     let frame = 0;
@@ -211,27 +216,7 @@ const Home = () => {
         </div>
 
         <div className="faizi-bg" aria-hidden="true">
-          <div className="faizi-bg__ferrofluid">
-            <Ferrofluid
-              colors={['#e4e4e7', '#a1a1aa', '#52525b']}
-              speed={isMobile ? 0.25 : 0.35}
-              scale={isMobile ? 2.2 : 1.8}
-              turbulence={0.85}
-              fluidity={0.12}
-              rimWidth={0.22}
-              sharpness={2.8}
-              shimmer={1.2}
-              glow={isMobile ? 1 : 1.4}
-              opacity={isMobile ? 0.32 : 0.55}
-              mouseInteraction={!isMobile}
-              mouseStrength={0.9}
-              mouseRadius={0.3}
-              mouseDampening={0.18}
-              flowDirection="down"
-            />
-          </div>
-          <div className="faizi-bg__overlay" />
-          <div className="faizi-bg__grain" />
+          <StarfieldBackground />
         </div>
 
         <header className="faizi-nav-wrap">
@@ -247,11 +232,6 @@ const Home = () => {
           <section id="hero" className="faizi-section faizi-section--hero">
             <div className="faizi-hero">
               <div className="faizi-hero__copy">
-                <span className="faizi-badge faizi-badge--status">
-                  <span className="faizi-status-dot" aria-hidden="true" />
-                  Available for select Web3 projects
-                </span>
-
                 <h1 className="faizi-hero__name">
                   <BlurText text="Faizi" delay={70} animateBy="letters" direction="top" className="blur-text" />
                 </h1>
@@ -272,21 +252,20 @@ const Home = () => {
                 </p>
 
                 <div className="faizi-hero__actions">
-                  <Magnet padding={70} magnetStrength={4} disabled={isMobile}>
-                    <a className="faizi-btn faizi-btn--primary" href="#authidex">
-                      View Projects
-                    </a>
-                  </Magnet>
-                  <Magnet padding={70} magnetStrength={4} disabled={isMobile}>
-                    <a
-                      className="faizi-btn faizi-btn--ghost"
-                      href="https://x.com/faizionweb3"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      @faizionweb3
-                    </a>
-                  </Magnet>
+                  <FancyActionButton
+                    href="#authidex"
+                    label1="View Projects"
+                    label2="See All"
+                    variant="primary"
+                  />
+                  <FancyActionButton
+                    href="https://x.com/faizionweb3"
+                    label1="@faizionweb3"
+                    label2="Follow"
+                    variant="ghost"
+                    external
+                    wide
+                  />
                 </div>
 
                 <dl className="faizi-hero__stats">
@@ -315,9 +294,12 @@ const Home = () => {
 
               <div className="faizi-hero__visual">
                 <FadeContent blur duration={1000} delay={150}>
-                  <div className="faizi-avatar-frame">
-                    <img src={profileImage} alt="Faizi" />
-                  </div>
+                  <ProfileFlipCard
+                    image={profileImage}
+                    imageAlt="Faizi"
+                    backTitle="Let's build"
+                    backHref="#contact"
+                  />
                 </FadeContent>
               </div>
             </div>
@@ -346,8 +328,8 @@ const Home = () => {
           <div className="faizi-marquee" aria-hidden="true">
             <ScrollVelocity
               texts={[SKILLS_ROW_ONE, SKILLS_ROW_TWO]}
-              velocity={isMobile ? 30 : 45}
-              numCopies={8}
+              velocity={isMobile ? 24 : 36}
+              numCopies={4}
               className="faizi-marquee__text"
             />
           </div>
@@ -510,36 +492,7 @@ const Home = () => {
                 </p>
               </div>
 
-              <div className="faizi-socials">
-                <TrueFocus
-                  linkItems={SOCIAL_LINKS}
-                  manualMode
-                  blurAmount={4}
-                  borderColor="#a1a1aa"
-                  glowColor="rgba(161, 161, 170, 0.35)"
-                  animationDuration={0.35}
-                  className="faizi-social-focus"
-                />
-              </div>
-
-              <div className="faizi-hero__actions faizi-hero__actions--center">
-                <a
-                  className="faizi-btn faizi-btn--primary"
-                  href="https://t.me/faiziweb3"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Telegram @faiziweb3
-                </a>
-                <a
-                  className="faizi-btn faizi-btn--ghost"
-                  href="https://x.com/faizionweb3"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  X @faizionweb3
-                </a>
-              </div>
+              <SocialButtons links={SOCIAL_LINKS} />
             </FadeContent>
           </section>
 

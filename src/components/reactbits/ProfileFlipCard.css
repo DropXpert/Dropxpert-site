@@ -1,0 +1,154 @@
+.profile-flip-card {
+  overflow: visible;
+  width: min(220px, 52vw);
+  height: min(294px, 70vw);
+  perspective: 1000px;
+}
+
+.profile-flip-card__content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 300ms ease;
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.45);
+  border-radius: 12px;
+}
+
+.profile-flip-card:hover .profile-flip-card__content,
+.profile-flip-card:focus-within .profile-flip-card__content {
+  transform: rotateY(180deg);
+}
+
+.profile-flip-card__front,
+.profile-flip-card__back {
+  background-color: #151515;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.profile-flip-card__front {
+  color: #fafafa;
+}
+
+.profile-flip-card__back {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: rotateY(180deg);
+}
+
+.profile-flip-card__back::before {
+  position: absolute;
+  content: '';
+  display: block;
+  width: 160px;
+  height: 160%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a1a1aa,
+    #e4e4e7,
+    #a1a1aa,
+    transparent
+  );
+  animation: profile-flip-rotation 5s infinite linear;
+}
+
+.profile-flip-card__back-content {
+  position: absolute;
+  width: 99%;
+  height: 99%;
+  background-color: #151515;
+  border-radius: 11px;
+  color: #fafafa;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.profile-flip-card__back-content strong {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}
+
+.profile-flip-card__back-link {
+  font-size: 0.8125rem;
+  color: #a1a1aa;
+  transition: color 0.2s ease;
+  pointer-events: auto;
+}
+
+.profile-flip-card__back-link:hover {
+  color: #fafafa;
+}
+
+.profile-flip-card__img {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.profile-flip-card__img > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+@keyframes profile-flip-rotation {
+  0% {
+    transform: rotateZ(0deg);
+  }
+
+  100% {
+    transform: rotateZ(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-flip-card {
+    width: min(160px, 40vw);
+    height: min(214px, 53vw);
+  }
+
+  .profile-flip-card__back-content strong {
+    font-size: 0.9rem;
+  }
+
+  .profile-flip-card__back-link {
+    font-size: 0.7rem;
+  }
+
+  .profile-flip-card__back-content svg {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 380px) {
+  .profile-flip-card {
+    width: min(145px, 38vw);
+    height: min(194px, 50vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-flip-card__content {
+    transition: none;
+  }
+
+  .profile-flip-card__back::before {
+    animation: none;
+  }
+}

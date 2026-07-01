@@ -1,206 +1,87 @@
-/* EnterGate — full-screen "Click to Enter" intro with an Evil Eye WebGL bg */
-
 .enter-gate {
   position: fixed;
   inset: 0;
   z-index: 9999;
   display: grid;
   place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
-  cursor: pointer;
-  background: #050506;
+  padding:
+    max(1.25rem, env(safe-area-inset-top, 0px))
+    max(1rem, env(safe-area-inset-right, 0px))
+    max(1.25rem, env(safe-area-inset-bottom, 0px))
+    max(1rem, env(safe-area-inset-left, 0px));
+  background: #090a0f;
+  color: var(--text, #fafafa);
   user-select: none;
 }
 
-/* Evil Eye WebGL background — fills the screen, zooms in on enter */
-.enter-gate__eye {
+.enter-gate__bg {
   position: absolute;
   inset: 0;
-  z-index: 1;
-  transform-origin: 50% 50%;
-  will-change: transform;
-}
-
-/* faint grid texture */
-.enter-gate__grid {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0.4;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 46px 46px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 30%, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 30%, transparent 75%);
+  z-index: 0;
+  overflow: hidden;
 }
 
 .enter-gate__content {
   position: relative;
   z-index: 3;
   display: flex;
+  width: min(100%, 680px);
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
   text-align: center;
-  padding: 1.5rem;
+  padding: 2.5rem 2rem;
 }
 
 .enter-gate__kicker {
-  font-family: ui-monospace, 'Menlo', monospace;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.4em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.6rem;
+  padding: 0.32rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(250, 250, 250, 0.72);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0;
   text-transform: uppercase;
-  color: var(--muted, #a1a1aa);
-  padding-left: 0.4em;
+  backdrop-filter: blur(14px);
 }
 
 .enter-gate__name {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.12em;
-  margin: 0.2rem 0 0;
+  margin: 1rem 0 0;
   font-family: var(--font-display, 'Plus Jakarta Sans', sans-serif);
-  font-size: clamp(3.5rem, 16vw, 9rem);
+  font-size: 5rem;
   font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  color: #fafafa;
-  text-shadow: 0 8px 40px rgba(255, 111, 55, 0.25);
-}
-
-.enter-gate__caret {
-  display: inline-block;
-  width: 0.09em;
-  height: 0.82em;
-  margin-bottom: 0.04em;
-  background: var(--text, #fafafa);
-  border-radius: 2px;
-  animation: gate-blink 1.05s steps(1) infinite;
-}
-
-@keyframes gate-blink {
-  0%,
-  50% {
-    opacity: 1;
-  }
-  50.01%,
-  100% {
-    opacity: 0;
-  }
+  line-height: 1;
+  letter-spacing: 0;
+  color: #ffffff;
+  text-shadow: 0 18px 60px rgba(148, 163, 184, 0.22);
 }
 
 .enter-gate__subtitle {
-  position: relative;
-  margin: 0 0 1.6rem;
+  margin: 0.72rem 0 0;
   font-family: var(--font-display, 'Plus Jakarta Sans', sans-serif);
-  font-size: clamp(0.9rem, 2.2vw, 1.15rem);
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent-soft, #d4d4d8);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: rgba(226, 232, 240, 0.9);
 }
 
-/* ---- Glitch effect (RGB-split + clip-path slices) ------------------ */
-.enter-gate__glitch {
-  position: relative;
+.enter-gate__summary {
+  max-width: 34rem;
+  margin: 0.78rem 0 0;
+  color: rgba(212, 212, 216, 0.76);
+  font-size: 0.96rem;
+  line-height: 1.65;
 }
 
-.enter-gate__glitch::before,
-.enter-gate__glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: inherit;
-  pointer-events: none;
-  background: transparent;
-}
-
-.enter-gate__glitch::before {
-  color: #00fff2;
-  z-index: -1;
-  text-shadow: -2px 0 #00fff2;
-  animation: gate-glitch-1 2.4s infinite linear alternate-reverse;
-}
-
-.enter-gate__glitch::after {
-  color: #ff003c;
-  z-index: -2;
-  text-shadow: 2px 0 #ff003c;
-  animation: gate-glitch-2 3.1s infinite linear alternate-reverse;
-}
-
-.enter-gate__glitch--sub::before,
-.enter-gate__glitch--sub::after {
-  animation-duration: 2.8s, 3.6s;
-}
-
-@keyframes gate-glitch-1 {
-  0% {
-    clip-path: inset(20% 0 60% 0);
-    transform: translate(-2px, -1px);
-  }
-  20% {
-    clip-path: inset(75% 0 5% 0);
-    transform: translate(2px, 1px);
-  }
-  40% {
-    clip-path: inset(40% 0 40% 0);
-    transform: translate(-1px, 1px);
-  }
-  60% {
-    clip-path: inset(10% 0 78% 0);
-    transform: translate(2px, -1px);
-  }
-  80% {
-    clip-path: inset(60% 0 20% 0);
-    transform: translate(-2px, 1px);
-  }
-  100% {
-    clip-path: inset(30% 0 50% 0);
-    transform: translate(1px, -1px);
-  }
-}
-
-@keyframes gate-glitch-2 {
-  0% {
-    clip-path: inset(65% 0 12% 0);
-    transform: translate(2px, 1px);
-  }
-  25% {
-    clip-path: inset(15% 0 70% 0);
-    transform: translate(-2px, -1px);
-  }
-  50% {
-    clip-path: inset(50% 0 30% 0);
-    transform: translate(1px, 1px);
-  }
-  75% {
-    clip-path: inset(80% 0 5% 0);
-    transform: translate(-1px, -1px);
-  }
-  100% {
-    clip-path: inset(25% 0 55% 0);
-    transform: translate(2px, 1px);
-  }
-}
-
-.enter-gate__hint {
-  margin-top: 1.4rem;
-  font-family: ui-monospace, 'Menlo', monospace;
-  font-size: 0.66rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(161, 161, 170, 0.55);
+.enter-gate__content .space-enter-btn {
+  margin-top: 1.8rem;
 }
 
 .enter-gate__flash {
@@ -212,181 +93,63 @@
   pointer-events: none;
 }
 
-/* ===================================================================== */
-/* uiverse.io spotty-horse-48 button (StealthWorm) — scoped to .enter-gate */
-/* IDs converted to classes to avoid global leakage.                     */
-/* ===================================================================== */
-.enter-gate .btn {
-  margin-top: 0.4rem;
-  position: relative;
-  width: 13rem;
-  height: 3rem;
-  background-size: 300% 300%;
-  cursor: pointer;
-  backdrop-filter: blur(1rem);
-  border-radius: 5rem;
-  transition: 0.5s;
-  animation: gate_gradient_301 5s ease infinite;
-  border: double 4px transparent;
-  background-image: linear-gradient(#212121, #212121),
-    linear-gradient(137.48deg, #ffdb3b 10%, #fe53bb 45%, #8f51ea 67%, #0044ff 87%);
-  background-origin: border-box;
-  background-clip: content-box, border-box;
-}
-
-.enter-gate .container-stars {
-  position: absolute;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  transition: 0.5s;
-  backdrop-filter: blur(1rem);
-  border-radius: 5rem;
-}
-
-.enter-gate .btn strong {
-  z-index: 2;
-  font-family: 'Avalors Personal Use', var(--font-display, sans-serif);
-  font-size: 12px;
-  letter-spacing: 5px;
-  color: #ffffff;
-  text-shadow: 0 0 4px white;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-}
-
-.enter-gate .glow {
-  position: absolute;
-  display: flex;
-  width: 12rem;
-}
-
-.enter-gate .circle {
-  width: 100%;
-  height: 30px;
-  filter: blur(2rem);
-  animation: gate_pulse_3011 4s infinite;
-  z-index: -1;
-}
-
-.enter-gate .circle:nth-of-type(1) {
-  background: rgba(254, 83, 186, 0.636);
-}
-
-.enter-gate .circle:nth-of-type(2) {
-  background: rgba(142, 81, 234, 0.704);
-}
-
-.enter-gate .btn:hover {
-  transform: scale(1.1);
-}
-
-.enter-gate .btn:hover .container-stars {
-  z-index: 1;
-  background-color: #212121;
-}
-
-.enter-gate .btn:active {
-  border: double 4px #fe53bb;
-  background-origin: border-box;
-  background-clip: content-box, border-box;
-  animation: none;
-}
-
-.enter-gate .btn:active .circle {
-  background: #fe53bb;
-}
-
-.enter-gate .stars {
-  position: relative;
-  background: transparent;
-  width: 200rem;
-  height: 200rem;
-}
-
-.enter-gate .stars::after {
-  content: '';
-  position: absolute;
-  top: -10rem;
-  left: -100rem;
-  width: 100%;
-  height: 100%;
-  animation: gate_animStarRotate 90s linear infinite;
-  background-image: radial-gradient(#ffffff 1px, transparent 1%);
-  background-size: 50px 50px;
-}
-
-.enter-gate .stars::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -50%;
-  width: 170%;
-  height: 500%;
-  animation: gate_animStar 60s linear infinite;
-  background-image: radial-gradient(#ffffff 1px, transparent 1%);
-  background-size: 50px 50px;
-  opacity: 0.5;
-}
-
-@keyframes gate_animStar {
-  from {
-    transform: translateY(0);
+@media (max-width: 768px) {
+  .enter-gate {
+    align-items: center;
+    padding-inline: max(1rem, env(safe-area-inset-left, 0px));
   }
-  to {
-    transform: translateY(-135rem);
+
+  .enter-gate__content {
+    width: 100%;
+    padding: 1.5rem 0.75rem;
+  }
+
+  .enter-gate__name {
+    margin-top: 0.9rem;
+    font-size: 4rem;
+  }
+
+  .enter-gate__subtitle {
+    font-size: 1rem;
+  }
+
+  .enter-gate__summary {
+    max-width: 22rem;
+    font-size: 0.92rem;
+    line-height: 1.58;
+  }
+
+  .enter-gate__content .space-enter-btn {
+    margin-top: 1.45rem;
   }
 }
 
-@keyframes gate_animStarRotate {
-  from {
-    transform: rotate(360deg);
+@media (max-width: 420px) {
+  .enter-gate__name {
+    font-size: 3.2rem;
   }
-  to {
-    transform: rotate(0);
+
+  .enter-gate__subtitle {
+    max-width: 18rem;
+  }
+
+  .enter-gate__summary {
+    max-width: 18.5rem;
   }
 }
 
-@keyframes gate_gradient_301 {
-  0% {
-    background-position: 0% 50%;
+@media (max-width: 360px) {
+  .enter-gate__name {
+    font-size: 2.75rem;
   }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
 
-@keyframes gate_pulse_3011 {
-  0% {
-    transform: scale(0.75);
-    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.7);
-  }
-  70% {
-    transform: scale(1);
-    box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
-  }
-  100% {
-    transform: scale(0.75);
-    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+  .enter-gate__kicker {
+    font-size: 0.7rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .enter-gate__caret,
-  .enter-gate__glitch::before,
-  .enter-gate__glitch::after,
-  .enter-gate .btn,
-  .enter-gate .circle,
-  .enter-gate .stars::before,
-  .enter-gate .stars::after {
-    animation: none;
+  .enter-gate__content .space-enter-btn {
+    transition: none;
   }
 }
