@@ -1,48 +1,33 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import App from './App';
 
-test('renders hero, capabilities, projects, and contact sections', () => {
-  window.sessionStorage.setItem('faizi_intro_v2', '1');
+test('renders hero, capabilities, sunset projects, and contact sections', () => {
   render(<App />);
 
   expect(screen.getAllByText(/Faizi/i).length).toBeGreaterThan(0);
-  expect(screen.getAllByText(/authidex\.com/i).length).toBeGreaterThan(0);
-  expect(screen.getAllByText(/xcrowhub\.com/i).length).toBeGreaterThan(0);
-  expect(screen.getAllByText(/sphericalguild\.space/i).length).toBeGreaterThan(0);
+  expect(screen.getByText(/Telegram Bots & Mini Apps/i)).toBeInTheDocument();
+  expect(screen.getByText(/authidex\.com/i)).toBeInTheDocument();
+  expect(screen.getByText(/xcrowhub\.com/i)).toBeInTheDocument();
+  expect(screen.getByText(/sphericalguild\.space/i)).toBeInTheDocument();
+  expect(screen.getAllByText(/Sunset · Archived/i)).toHaveLength(3);
   expect(screen.getAllByText(/@faizionweb3/i).length).toBeGreaterThan(0);
 });
 
-test('supports interactive bento tabs, milestones, project simulators, profile flip, and CV modal', () => {
-  window.sessionStorage.setItem('faizi_intro_v2', '1');
+test('supports profile card flip and quick CV modal with sunset dates', () => {
   render(<App />);
 
-  fireEvent.click(screen.getByRole('tab', { name: /Mini App/i }));
-  expect(screen.getByText(/Telegram WebApp Submission Pipeline/i)).toBeInTheDocument();
-
-  fireEvent.click(screen.getByRole('button', { name: /Day 07/i }));
-  expect(screen.getByText(/Creator loops kicked in/i)).toBeInTheDocument();
-
-  fireEvent.click(screen.getByRole('button', { name: /Inflated Reach/i }));
-  expect(screen.getByText(/BUDGET BLOCKED/i)).toBeInTheDocument();
-
-  const cardBtn = screen.getByRole('button', { name: /Toggle Faizi profile card details/i });
-  fireEvent.click(cardBtn);
-  expect(cardBtn).toHaveAttribute('aria-pressed', 'true');
+  const flipBtn = screen.getByRole('button', { name: /Toggle Faizi profile card details/i });
+  fireEvent.click(flipBtn);
+  expect(flipBtn).toHaveAttribute('aria-pressed', 'true');
 
   fireEvent.click(screen.getByRole('button', { name: /Show profile card front/i }));
-  expect(cardBtn).toHaveAttribute('aria-pressed', 'false');
+  expect(flipBtn).toHaveAttribute('aria-pressed', 'false');
 
-  const cvButtons = screen.getAllByRole('button', { name: /CV/i });
-  fireEvent.click(cvButtons[0]);
+  const cvBtns = screen.getAllByRole('button', { name: /Resume \/ CV/i });
+  fireEvent.click(cvBtns[0]);
   expect(screen.getByRole('dialog')).toBeInTheDocument();
-  expect(screen.getByText(/CURRICULUM VITAE/i)).toBeInTheDocument();
-});
+  expect(screen.getAllByText(/2025 · Sunset/i)).toHaveLength(3);
 
-test('renders intro curtain on fresh session and allows skipping', () => {
-  window.sessionStorage.removeItem('faizi_intro_v2');
-  render(<App />);
-
-  const status = screen.getByRole('status', { name: /Loading portfolio/i });
-  expect(status).toBeInTheDocument();
-  fireEvent.click(status);
+  fireEvent.click(screen.getByRole('button', { name: /Close resume preview/i }));
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });

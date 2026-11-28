@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
-import './SocialHub.css';
+import './ContactSection.css';
 
 const ICONS = {
   telegram: (
@@ -25,78 +24,50 @@ const ICONS = {
   ),
 };
 
-const TINTS = {
-  telegram: 'rgba(56, 189, 248, 0.24)',
-  x: 'rgba(228, 228, 231, 0.22)',
-  github: 'rgba(167, 139, 250, 0.24)',
-  linkedin: 'rgba(96, 165, 250, 0.24)',
-};
-
-const SocialHub = ({ links = [] }) => {
+const ContactSection = ({ links = [] }) => {
   const [copied, setCopied] = useState(false);
 
-  const handleCopyTg = async () => {
+  const handleCopy = async () => {
     try {
       await navigator.clipboard?.writeText('@faiziweb3');
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => setCopied(false), 1800);
     } catch {
       setCopied(false);
     }
   };
 
-  const handleGlow = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
-  };
-
   return (
-    <div className="social-hub">
-      <div className="social-hub__copy-row">
-        <button
-          type="button"
-          className={`social-hub__copy-btn${copied ? ' is-copied' : ''}`}
-          onClick={handleCopyTg}
-          data-cursor="link"
-          data-cursor-label={copied ? 'COPIED' : 'COPY'}
-        >
-          <span className="social-hub__copy-dot" aria-hidden="true" />
-          <span>{copied ? 'Copied @faiziweb3 to clipboard' : 'Quick copy Telegram: @faiziweb3'}</span>
-          <span className="social-hub__copy-action">{copied ? '✓' : 'Copy'}</span>
+    <div className="contact-box">
+      <div className="contact-box__head">
+        <span className="contact-box__label">Contact</span>
+        <h2 className="contact-box__title">Let&apos;s work together</h2>
+        <p className="contact-box__desc">
+          Available for engineering roles, Telegram bot &amp; Mini App builds, AI automation, and growth collaborations.
+        </p>
+
+        <button type="button" className="contact-box__copy" onClick={handleCopy}>
+          <span>{copied ? 'Copied @faiziweb3' : 'Telegram: @faiziweb3'}</span>
+          <span className="contact-box__copy-tag">{copied ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
 
-      <div className="social-hub__grid">
-        {links.map((link, idx) => (
-          <motion.a
-            key={link.label}
-            href={link.href}
-            target="_blank"
-            rel="noreferrer"
-            className="social-hub__card"
-            style={{ '--card-tint': TINTS[link.icon] || 'rgba(103, 232, 249, 0.2)' }}
-            onPointerMove={handleGlow}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: idx * 0.06 }}
-            data-cursor="link"
-            data-cursor-label="OPEN"
-          >
-            <div className="social-hub__icon">{ICONS[link.icon]}</div>
-            <div className="social-hub__info">
+      <div className="contact-box__grid">
+        {links.map((link) => (
+          <a key={link.label} href={link.href} target="_blank" rel="noreferrer" className="contact-link">
+            <span className="contact-link__icon">{ICONS[link.icon]}</span>
+            <span className="contact-link__text">
               <strong>{link.label}</strong>
               <span>{link.handle}</span>
-            </div>
-            <span className="social-hub__arrow" aria-hidden="true">
+            </span>
+            <span className="contact-link__arrow" aria-hidden="true">
               ↗
             </span>
-          </motion.a>
+          </a>
         ))}
       </div>
     </div>
   );
 };
 
-export default SocialHub;
+export default ContactSection;

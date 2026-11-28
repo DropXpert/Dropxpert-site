@@ -12,7 +12,6 @@ const LiquidNav = ({ logo, logoAlt = 'Logo', items = [], activeHref, onOpenResum
   const listRef = useRef(null);
   const indicatorRef = useRef(null);
   const itemRefs = useRef([]);
-  const logoImgRef = useRef(null);
   const reducedRef = useRef(false);
   const hoverIndexRef = useRef(null);
 
@@ -105,17 +104,11 @@ const LiquidNav = ({ logo, logoAlt = 'Logo', items = [], activeHref, onOpenResum
     if (label) gsap.to(label, { x: 0, duration: 0.5, ease: 'elastic.out(1, 0.5)' });
   };
 
-  const handleLogoEnter = () => {
-    if (!logoImgRef.current || reducedRef.current) return;
-    gsap.fromTo(logoImgRef.current, { rotate: 0 }, { rotate: 360, duration: 0.8, ease: 'power3.out' });
-  };
-
   return (
     <div className="lnav-shell">
       <nav className="lnav" aria-label="Primary">
-        <a className="lnav-logo" href={items?.[0]?.href || '#hero'} aria-label="Home" onMouseEnter={handleLogoEnter}>
-          <span className="lnav-logo__ring" aria-hidden="true" />
-          <img src={logo} alt={logoAlt} ref={logoImgRef} />
+        <a className="lnav-logo" href={items?.[0]?.href || '#hero'} aria-label="Home">
+          <img src={logo} alt={logoAlt} />
         </a>
 
         <div className="lnav-items desktop-only" onMouseLeave={handleLeaveList}>
@@ -147,7 +140,7 @@ const LiquidNav = ({ logo, logoAlt = 'Logo', items = [], activeHref, onOpenResum
             <span className="lnav-status__text">{activeLabel}</span>
           </div>
           {onOpenResume ? (
-            <button type="button" className="lnav-resume-btn" onClick={onOpenResume} data-cursor="link">
+            <button type="button" className="lnav-resume-btn" onClick={onOpenResume}>
               CV
             </button>
           ) : null}
@@ -162,8 +155,6 @@ const LiquidNav = ({ logo, logoAlt = 'Logo', items = [], activeHref, onOpenResum
           <span />
           <span />
         </button>
-
-        <span className="lnav-sweep" aria-hidden="true" />
       </nav>
 
       <div className={`lnav-mobile mobile-only${isOpen ? ' is-open' : ''}`}>

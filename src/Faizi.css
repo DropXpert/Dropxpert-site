@@ -1,16 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
 :root {
-  --bg: #050507;
-  --surface: rgba(13, 14, 22, 0.72);
-  --border: rgba(255, 255, 255, 0.11);
-  --border-subtle: rgba(255, 255, 255, 0.06);
+  --bg: #09090b;
+  --surface: #111115;
+  --border: rgba(255, 255, 255, 0.08);
   --text: #fafafa;
   --muted: #a1a1aa;
-  --accent: #67e8f9;
-  --accent-indigo: #818cf8;
-  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
+  --subtle: #71717a;
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
@@ -23,7 +20,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 5.5rem;
   color-scheme: dark;
 }
 
@@ -42,7 +39,6 @@ body {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
@@ -56,15 +52,35 @@ a {
 }
 
 ::selection {
-  background: rgba(103, 232, 249, 0.28);
+  background: rgba(255, 255, 255, 0.16);
   color: #ffffff;
 }
 
 .faizi-site {
   position: relative;
   min-height: 100vh;
-  overflow-x: hidden;
-  isolation: isolate;
+}
+
+/* Lightweight static ambient backdrop (zero continuous GPU cost) */
+.faizi-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -8%, rgba(255, 255, 255, 0.06), transparent 68%),
+    radial-gradient(ellipse 45% 35% at 85% 22%, rgba(165, 180, 252, 0.05), transparent 70%),
+    #09090b;
+}
+
+.faizi-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, #000 10%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, #000 10%, transparent 80%);
 }
 
 /* Top scroll progress */
@@ -84,19 +100,18 @@ a {
   height: 100%;
   transform-origin: 0 50%;
   transform: scaleX(0);
-  background: linear-gradient(90deg, #818cf8 0%, #67e8f9 55%, #34d399 100%);
-  box-shadow: 0 0 14px rgba(103, 232, 249, 0.65);
+  background: rgba(250, 250, 250, 0.78);
   will-change: transform;
 }
 
 /* Floating Nav */
 .faizi-nav-wrap {
   position: fixed;
-  top: 1.1rem;
+  top: 1rem;
   left: 50%;
   transform: translateX(-50%);
   z-index: 150;
-  width: min(calc(100% - 2rem), 1120px);
+  width: min(calc(100% - 2rem), 1040px);
 }
 
 .faizi-main {
@@ -105,25 +120,21 @@ a {
 }
 
 .faizi-section {
-  width: min(1120px, calc(100% - 2.2rem));
+  width: min(1040px, calc(100% - 2.2rem));
   margin: 0 auto;
-  padding: 5.25rem 0;
+  padding: 4.5rem 0;
   scroll-margin-top: 5.5rem;
 }
 
 /* HERO */
 .faizi-section--hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
   padding-top: 7.25rem;
-  padding-bottom: 3.5rem;
+  padding-bottom: 3rem;
 }
 
 .faizi-hero {
   display: grid;
-  grid-template-columns: 1.18fr 0.82fr;
+  grid-template-columns: 1.2fr 0.8fr;
   gap: 3rem;
   align-items: center;
 }
@@ -131,102 +142,54 @@ a {
 .faizi-hero__copy {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
-.faizi-status-pill {
+.faizi-status {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   width: fit-content;
-  padding: 0.38rem 0.85rem;
+  padding: 0.34rem 0.78rem;
   border-radius: 999px;
-  border: 1px solid rgba(103, 232, 249, 0.24);
-  background: rgba(103, 232, 249, 0.06);
-  backdrop-filter: blur(12px);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: #cffafe;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #d4d4d8;
 }
 
-.faizi-status-dot {
+.faizi-status__dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
-  animation: faizi-pulse 2.2s ease-out infinite;
+  background: #22c55e;
   flex-shrink: 0;
-}
-
-@keyframes faizi-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
-  }
-  70% {
-    box-shadow: 0 0 0 8px rgba(52, 211, 153, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
-  }
 }
 
 .faizi-hero__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.85rem, 6.4vw, 4.9rem);
+  font-size: clamp(2.85rem, 6vw, 4.4rem);
   font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
-  color: #ffffff;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: #fafafa;
 }
 
-.faizi-hero__serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  background: linear-gradient(125deg, #ffffff 10%, #a5b4fc 52%, #67e8f9 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-right: 0.08em;
-}
-
-.faizi-hero__role-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 1rem;
-  color: #d4d4d8;
-}
-
-.faizi-hero__role-prefix {
-  color: var(--muted);
-  font-weight: 500;
-}
-
-.faizi-rotating-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.34rem 0.85rem;
-  border-radius: 10px;
-  border: 1px solid rgba(129, 140, 248, 0.34);
-  background: linear-gradient(135deg, rgba(129, 140, 248, 0.16), rgba(103, 232, 249, 0.1));
+.faizi-hero__subtitle {
+  margin: 0;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.96rem;
-  color: #f4f4f5;
-  overflow: hidden;
+  font-size: clamp(1.1rem, 2vw, 1.38rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: #e4e4e7;
 }
 
 .faizi-hero__tagline {
   margin: 0;
-  max-width: 35rem;
-  font-size: 1.02rem;
+  max-width: 36rem;
+  font-size: 0.98rem;
   line-height: 1.72;
   color: var(--muted);
 }
@@ -240,43 +203,59 @@ a {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.7rem;
   margin-top: 0.35rem;
 }
 
-.faizi-hero__stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, max-content));
-  gap: 2.25rem;
-  margin: 1rem 0 0;
-  padding: 1.25rem 0 0;
-  border-top: 1px solid var(--border-subtle);
+.faizi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0.65rem 1.2rem;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-.faizi-hero__stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+.faizi-btn:hover {
+  transform: translateY(-1px);
 }
 
-.faizi-hero__stat dt {
-  display: flex;
-  align-items: baseline;
-  gap: 0.08rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.55rem, 2.8vw, 2.05rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: #ffffff;
+.faizi-btn--primary {
+  background: #fafafa;
+  color: #09090b;
 }
 
-.faizi-hero__stat dd {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-  color: var(--muted);
+.faizi-btn--primary:hover {
+  background: #e4e4e7;
+}
+
+.faizi-btn--ghost {
+  background: #141418;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #fafafa;
+}
+
+.faizi-btn--ghost:hover {
+  background: #1b1b21;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.faizi-btn--subtle {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #d4d4d8;
+}
+
+.faizi-btn--subtle:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #fafafa;
 }
 
 .faizi-hero__visual {
@@ -285,115 +264,84 @@ a {
   align-items: center;
 }
 
-/* Marquee */
-.faizi-marquee {
-  margin: 0.5rem 0 1.5rem;
-  padding: 1.15rem 0;
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.012);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+/* Clean Stats Bar */
+.faizi-stats-bar {
+  margin-top: 3.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: 16px;
+  background: #111115;
+  border: 1px solid var(--border);
 }
 
-.faizi-marquee__text {
+.faizi-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.faizi-stat-item__val {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 3vw, 1.95rem);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: rgba(244, 244, 245, 0.24);
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #fafafa;
 }
 
-/* Section Headings */
+.faizi-stat-item__lbl {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Section Headers */
 .faizi-section-head {
-  margin-bottom: 2.35rem;
+  margin-bottom: 1.85rem;
 }
 
 .faizi-section-label {
   display: block;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #67e8f9;
+  color: var(--subtle);
 }
 
 .faizi-section-title {
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.65rem;
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 4.2vw, 2.85rem);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  color: #ffffff;
-}
-
-.faizi-serif-accent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  color: #c7d2fe;
+  font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #fafafa;
 }
 
 .faizi-section-desc {
   margin: 0;
-  max-width: 39rem;
-  font-size: 0.98rem;
-  line-height: 1.7;
+  max-width: 38rem;
+  font-size: 0.95rem;
+  line-height: 1.68;
   color: var(--muted);
 }
 
-/* Contact Hub */
-.faizi-contact {
-  padding-bottom: 4rem;
-}
-
-.faizi-contact-panel {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 1rem;
-  padding: 3rem 2rem;
-  border-radius: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background:
-    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(103, 232, 249, 0.1), transparent 70%),
-    rgba(11, 12, 19, 0.78);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  box-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.9);
-}
-
-.faizi-contact__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.9rem, 4.5vw, 3rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-}
-
-.faizi-contact__desc {
-  margin: 0 0 0.75rem;
-  max-width: 34rem;
-  font-size: 0.96rem;
-  line-height: 1.65;
-  color: var(--muted);
+.faizi-section--contact {
+  padding-bottom: 4.5rem;
 }
 
 /* Footer */
 .faizi-footer {
-  border-top: 1px solid var(--border-subtle);
-  padding: 1.75rem 0 max(2rem, env(safe-area-inset-bottom, 2rem));
-  background: rgba(5, 5, 8, 0.65);
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 0 max(1.75rem, env(safe-area-inset-bottom, 1.75rem));
 }
 
 .faizi-footer__inner {
-  width: min(1120px, calc(100% - 2.2rem));
+  width: min(1040px, calc(100% - 2.2rem));
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -410,19 +358,18 @@ a {
 }
 
 .faizi-footer__top {
-  padding: 0.35rem 0.75rem;
+  padding: 0.3rem 0.72rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #fafafa;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease;
 }
 
 .faizi-footer__top:hover {
-  border-color: rgba(103, 232, 249, 0.5);
-  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.24);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 900px) {
   .faizi-hero {
     grid-template-columns: 1fr;
     gap: 2.25rem;
@@ -433,7 +380,6 @@ a {
     align-items: center;
   }
 
-  .faizi-hero__role-line,
   .faizi-hero__actions {
     justify-content: center;
   }
@@ -442,9 +388,8 @@ a {
     order: -1;
   }
 
-  .faizi-hero__stats {
-    width: 100%;
-    justify-content: center;
+  .faizi-stats-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -464,39 +409,17 @@ a {
   }
 
   .faizi-section--hero {
-    min-height: auto;
     padding-top: 5.5rem;
     padding-bottom: 2.25rem;
-  }
-
-  .faizi-status-pill {
-    font-size: 0.58rem;
-    padding: 0.32rem 0.68rem;
   }
 
   .faizi-hero__tagline {
     font-size: 0.92rem;
   }
 
-  .faizi-hero__role-line {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.45rem;
-  }
-
-  .faizi-rotating-pill {
-    min-height: 2.25rem;
-    justify-content: center;
-  }
-
-  .faizi-hero__stats {
-    gap: 0.95rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .faizi-contact-panel {
-    padding: 2rem 1.15rem;
-    border-radius: 22px;
+  .faizi-stats-bar {
+    margin-top: 2.25rem;
+    padding: 1.15rem;
   }
 
   .faizi-footer__inner {
@@ -507,11 +430,15 @@ a {
 }
 
 @media (max-width: 480px) {
+  .faizi-stats-bar {
+    grid-template-columns: 1fr;
+  }
+
   .faizi-hero__actions {
     width: 100%;
   }
 
-  .faizi-hero__actions .mag-btn {
+  .faizi-hero__actions .faizi-btn {
     flex: 1 1 auto;
   }
 }
@@ -521,7 +448,7 @@ a {
     scroll-behavior: auto;
   }
 
-  .faizi-status-dot {
-    animation: none;
+  .faizi-btn {
+    transition: none;
   }
 }

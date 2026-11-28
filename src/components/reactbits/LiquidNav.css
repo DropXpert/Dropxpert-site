@@ -11,18 +11,14 @@
   align-items: center;
   gap: 0.85rem;
   width: 100%;
-  padding: 0.4rem 0.5rem;
+  padding: 0.4rem 0.55rem;
   border-radius: 999px;
   overflow: hidden;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)),
-    rgba(14, 14, 17, 0.72);
+  background: rgba(14, 14, 18, 0.84);
   border: 1px solid rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.08) inset,
-    0 14px 40px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
 }
 
 /* periodic light sweep across the glass */
@@ -182,21 +178,20 @@
 .lnav-resume-btn {
   padding: 0.38rem 0.78rem;
   border-radius: 999px;
-  border: 1px solid rgba(103, 232, 249, 0.34);
-  background: rgba(103, 232, 249, 0.12);
-  color: #ecfeff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fafafa;
   font-family: ui-monospace, 'SFMono-Regular', 'Menlo', monospace;
   font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   cursor: pointer;
-  transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .lnav-resume-btn:hover {
-  background: rgba(103, 232, 249, 0.22);
-  border-color: rgba(103, 232, 249, 0.65);
-  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.24);
 }
 
 .lnav-mobile__btn {
@@ -211,8 +206,8 @@
   font-family: var(--font-display, 'Plus Jakarta Sans', sans-serif);
   font-size: 0.95rem;
   font-weight: 600;
-  color: #ecfeff;
-  background: rgba(103, 232, 249, 0.1);
+  color: #fafafa;
+  background: rgba(255, 255, 255, 0.06);
   cursor: pointer;
   text-align: left;
 }
