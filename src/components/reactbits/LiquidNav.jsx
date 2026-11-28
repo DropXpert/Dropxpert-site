@@ -7,7 +7,7 @@ import './LiquidNav.css';
  * that stretches like liquid as it travels between items. Includes a live
  * section read-out, magnetic hover, a periodic light-sweep and a conic ring logo.
  */
-const LiquidNav = ({ logo, logoAlt = 'Logo', items = [], activeHref }) => {
+const LiquidNav = ({ logo, logoAlt = 'Logo', items = [], activeHref, onOpenResume }) => {
   const [isOpen, setIsOpen] = useState(false);
   const listRef = useRef(null);
   const indicatorRef = useRef(null);
@@ -59,7 +59,7 @@ const LiquidNav = ({ logo, logoAlt = 'Logo', items = [], activeHref }) => {
 
   // Initial placement + keep in sync on resize / font load / active change.
   useEffect(() => {
-    reducedRef.current = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    reducedRef.current = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
 
     let raf = 0;
     const place = () => {
@@ -141,9 +141,16 @@ const LiquidNav = ({ logo, logoAlt = 'Logo', items = [], activeHref }) => {
           </ul>
         </div>
 
-        <div className="lnav-status desktop-only" aria-hidden="true">
-          <span className="lnav-status__dot" />
-          <span className="lnav-status__text">{activeLabel}</span>
+        <div className="lnav-right desktop-only">
+          <div className="lnav-status" aria-hidden="true">
+            <span className="lnav-status__dot" />
+            <span className="lnav-status__text">{activeLabel}</span>
+          </div>
+          {onOpenResume ? (
+            <button type="button" className="lnav-resume-btn" onClick={onOpenResume} data-cursor="link">
+              CV
+            </button>
+          ) : null}
         </div>
 
         <button
@@ -173,6 +180,21 @@ const LiquidNav = ({ logo, logoAlt = 'Logo', items = [], activeHref }) => {
               </a>
             </li>
           ))}
+          {onOpenResume ? (
+            <li>
+              <button
+                type="button"
+                className="lnav-mobile__btn"
+                onClick={() => {
+                  setIsOpen(false);
+                  onOpenResume();
+                }}
+              >
+                <span className="lnav-mobile__idx">05</span>
+                Resume / CV
+              </button>
+            </li>
+          ) : null}
         </ul>
       </div>
     </div>

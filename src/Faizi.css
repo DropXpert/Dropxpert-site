@@ -1,17 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap');
 
 :root {
-  --bg: #09090b;
-  --bg-elevated: #111113;
-  --surface: rgba(24, 24, 27, 0.82);
-  --border: rgba(255, 255, 255, 0.1);
+  --bg: #050507;
+  --surface: rgba(13, 14, 22, 0.72);
+  --border: rgba(255, 255, 255, 0.11);
   --border-subtle: rgba(255, 255, 255, 0.06);
   --text: #fafafa;
   --muted: #a1a1aa;
-  --accent: #e4e4e7;
-  --accent-soft: #d4d4d8;
-  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --accent: #67e8f9;
+  --accent-indigo: #818cf8;
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
   --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 *,
@@ -22,7 +23,8 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 6rem;
+  color-scheme: dark;
 }
 
 html,
@@ -30,6 +32,7 @@ body,
 #root {
   min-height: 100%;
   width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -41,6 +44,7 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   padding-left: env(safe-area-inset-left, 0);
   padding-right: env(safe-area-inset-right, 0);
@@ -51,6 +55,11 @@ a {
   text-decoration: none;
 }
 
+::selection {
+  background: rgba(103, 232, 249, 0.28);
+  color: #ffffff;
+}
+
 .faizi-site {
   position: relative;
   min-height: 100vh;
@@ -58,148 +67,172 @@ a {
   isolation: isolate;
 }
 
-.faizi-bg {
+/* Top scroll progress */
+.faizi-scroll-progress {
   position: fixed;
-  inset: 0;
-  z-index: -2;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 220;
+  pointer-events: none;
 }
 
+.faizi-scroll-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #818cf8 0%, #67e8f9 55%, #34d399 100%);
+  box-shadow: 0 0 14px rgba(103, 232, 249, 0.65);
+  will-change: transform;
+}
 
+/* Floating Nav */
+.faizi-nav-wrap {
+  position: fixed;
+  top: 1.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 150;
+  width: min(calc(100% - 2rem), 1120px);
+}
 
 .faizi-main {
   position: relative;
   z-index: 1;
 }
 
-.faizi-nav-wrap {
-  position: fixed;
-  top: 1.25rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 100;
-  width: min(calc(100% - 2rem), 1120px);
-  pointer-events: auto;
-}
-
-.faizi-nav-wrap .pill-nav-container {
-  width: 100%;
-}
-
-.faizi-nav-wrap .pill-nav {
-  --nav-h: 36px;
-  --pill-pad-x: 14px;
-  width: 100%;
-  gap: 10px;
-  background: rgba(17, 17, 19, 0.75);
-  backdrop-filter: blur(16px);
-  border: 1px solid var(--border-subtle);
-  border-radius: 999px;
-  padding: 0.4rem 0.5rem;
-}
-
-.faizi-nav-wrap .pill-logo {
-  width: 44px !important;
-  height: 44px !important;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 !important;
-  border: 2px solid rgba(255, 255, 255, 0.12);
-  flex-shrink: 0;
-}
-
-.faizi-nav-wrap .pill-logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.faizi-nav-wrap .pill-nav-items {
-  flex: 1;
-  min-width: 0;
-}
-
-.faizi-nav-wrap .pill-label,
-.faizi-nav-wrap .pill-label-hover {
-  font-size: 0.8125rem;
-}
-
 .faizi-section {
-  width: min(1080px, calc(100% - 2rem));
+  width: min(1120px, calc(100% - 2.2rem));
   margin: 0 auto;
-  padding: 4.5rem 0;
-  pointer-events: auto;
+  padding: 5.25rem 0;
+  scroll-margin-top: 5.5rem;
 }
 
+/* HERO */
 .faizi-section--hero {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: 6.5rem;
-  padding-bottom: 3rem;
+  padding-top: 7.25rem;
+  padding-bottom: 3.5rem;
 }
 
 .faizi-hero {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 3.5rem;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 3rem;
   align-items: center;
 }
 
 .faizi-hero__copy {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 1.25rem;
 }
 
-.faizi-badge {
+.faizi-status-pill {
   display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   width: fit-content;
-  padding: 0.35rem 0.8rem;
-  border-radius: 6px;
-  border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.03);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.faizi-hero__name {
-  font-family: var(--font-display);
-  font-size: clamp(2.75rem, 7vw, 5rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  margin: 0;
-  color: var(--text);
-}
-
-.faizi-hero__name .blur-text {
-  display: inline;
-}
-
-.faizi-hero__subtitle {
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(103, 232, 249, 0.24);
+  background: rgba(103, 232, 249, 0.06);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
   font-weight: 600;
-  line-height: 1.35;
+  letter-spacing: 0.1em;
+  color: #cffafe;
+}
+
+.faizi-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+  animation: faizi-pulse 2.2s ease-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes faizi-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(52, 211, 153, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+  }
+}
+
+.faizi-hero__title {
   margin: 0;
-  color: var(--accent-soft);
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 6.4vw, 4.9rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.faizi-hero__serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  background: linear-gradient(125deg, #ffffff 10%, #a5b4fc 52%, #67e8f9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.08em;
+}
+
+.faizi-hero__role-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1rem;
+  color: #d4d4d8;
+}
+
+.faizi-hero__role-prefix {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.faizi-rotating-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(129, 140, 248, 0.34);
+  background: linear-gradient(135deg, rgba(129, 140, 248, 0.16), rgba(103, 232, 249, 0.1));
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: #f4f4f5;
+  overflow: hidden;
 }
 
 .faizi-hero__tagline {
   margin: 0;
-  max-width: 32rem;
-  font-size: 1rem;
-  line-height: 1.75;
+  max-width: 35rem;
+  font-size: 1.02rem;
+  line-height: 1.72;
   color: var(--muted);
 }
 
 .faizi-hero__tagline strong {
-  color: var(--text);
+  color: #fafafa;
   font-weight: 600;
 }
 
@@ -207,49 +240,43 @@ a {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.25rem 1.5rem;
-  margin-top: 1rem;
-  padding: 0.5rem 0 0.25rem;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
 }
 
-.faizi-hero__actions--center {
-  justify-content: center;
+.faizi-hero__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, max-content));
+  gap: 2.25rem;
+  margin: 1rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--border-subtle);
 }
 
-.faizi-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem 1.35rem;
-  border-radius: 8px;
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-  cursor: pointer;
+.faizi-hero__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
 }
 
-.faizi-btn--primary {
-  background: var(--text);
-  color: var(--bg);
-  border: 1px solid var(--text);
+.faizi-hero__stat dt {
+  display: flex;
+  align-items: baseline;
+  gap: 0.08rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #ffffff;
 }
 
-.faizi-btn--primary:hover {
-  background: #e4e4e7;
-  border-color: #e4e4e7;
-}
-
-.faizi-btn--ghost {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-
-.faizi-btn--ghost:hover {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.18);
+.faizi-hero__stat dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
 }
 
 .faizi-hero__visual {
@@ -258,890 +285,234 @@ a {
   align-items: center;
 }
 
-
-
-.faizi-about-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-}
-
-.faizi-about-card__title {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 700;
-  margin: 0 0 0.75rem;
-  letter-spacing: -0.01em;
-  color: var(--text);
-}
-
-.faizi-about-card--highlight {
-  grid-column: 1 / -1;
-  border-color: var(--border);
-  background: rgba(24, 24, 27, 0.92);
-}
-
-.faizi-about-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
-
-.faizi-about-tags span {
-  padding: 0.3rem 0.7rem;
-  border-radius: 6px;
-  border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.03);
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--muted);
-}
-
-.faizi-about-list {
-  margin: 0.85rem 0 0;
-  padding-left: 1.15rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.faizi-about-list li {
-  font-size: 0.875rem;
-  line-height: 1.55;
-  color: var(--muted);
-}
-
-.faizi-about-list li::marker {
-  color: var(--accent-soft);
-}
-
-.faizi-section-head {
-  margin-bottom: 2.25rem;
-}
-
-.faizi-section-head--center {
-  text-align: center;
-}
-
-.faizi-section-head--center .faizi-section-title {
-  text-align: center;
-}
-
-.faizi-section-head--center .faizi-section-title > p {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin: 0;
-  width: 100%;
-}
-
-.faizi-section-head--center .faizi-section-desc {
-  margin-inline: auto;
-}
-
-.faizi-section-label {
-  display: block;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.65rem;
-}
-
-.faizi-section-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  margin: 0 0 0.85rem;
-  color: var(--text);
-}
-
-.faizi-section-desc {
-  margin: 0;
-  max-width: 36rem;
-  font-size: 0.9375rem;
-  line-height: 1.7;
-  color: var(--muted);
-}
-
-.faizi-about-card {
-  padding: 1.75rem;
-  border-radius: 12px;
-  border: 1px solid var(--border-subtle);
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-}
-
-.faizi-about-card p {
-  margin: 0 0 1rem;
-  font-size: 0.9375rem;
-  line-height: 1.75;
-  color: var(--muted);
-}
-
-.faizi-about-card p:last-child {
-  margin-bottom: 0;
-}
-
-.faizi-about-card strong {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.faizi-project-section {
-  padding-top: 3rem;
-  padding-bottom: 3rem;
-}
-
-.faizi-project-section--alt .faizi-project-block {
-  background: rgba(20, 20, 24, 0.65);
-}
-
-.faizi-project-block {
-  padding: 2rem;
-  border-radius: 14px;
-  border: 1px solid var(--border-subtle);
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-}
-
-.faizi-project-block__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin-bottom: 1.25rem;
-}
-
-.faizi-project-block__identity {
-  display: flex;
-  align-items: center;
-  gap: 1.15rem;
-}
-
-.faizi-project-block__logo {
-  width: 56px;
-  height: 56px;
-  border-radius: 12px;
-  object-fit: cover;
-  border: 1px solid var(--border-subtle);
-  flex-shrink: 0;
-}
-
-.faizi-project-block__logo--placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--muted);
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.faizi-project-block__role {
-  display: inline-block;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.35rem;
-}
-
-.faizi-project-block__name {
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 700;
-  margin: 0;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-
-.faizi-project-block__url {
-  margin: 0.25rem 0 0;
-  font-size: 0.8125rem;
-  color: var(--muted);
-}
-
-.faizi-project-block__cta {
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.faizi-project-block__tagline {
-  margin: 0 0 0.85rem;
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--accent-soft);
-}
-
-.faizi-project-block__desc {
-  margin: 0 0 1.25rem;
-  font-size: 0.9375rem;
-  line-height: 1.75;
-  color: var(--muted);
-  max-width: 52rem;
-}
-
-.faizi-project-block__features {
-  margin: 0 0 1.25rem;
-  padding-left: 1.15rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
-.faizi-project-block__features li {
-  font-size: 0.875rem;
-  line-height: 1.55;
-  color: var(--muted);
-}
-
-.faizi-project-block__features li::marker {
-  color: var(--accent-soft);
-}
-
-.faizi-project-block__contribution {
-  margin: 0;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-subtle);
-  font-size: 0.875rem;
-  line-height: 1.65;
-  color: var(--muted);
-}
-
-.faizi-project-block__contribution strong {
-  color: var(--text);
-}
-
-.faizi-contact {
-  text-align: center;
-}
-
-
-
-.faizi-footer {
-  padding: 2rem 0 2.5rem;
-  text-align: center;
-  border-top: 1px solid var(--border-subtle);
-  pointer-events: auto;
-}
-
-.faizi-footer p {
-  margin: 0;
-  font-size: 0.8125rem;
-  color: var(--muted);
-}
-
-@media (max-width: 1100px) {
-  .faizi-nav-wrap .pill-nav {
-    --pill-pad-x: 10px;
-  }
-
-  .faizi-nav-wrap .pill-label,
-  .faizi-nav-wrap .pill-label-hover {
-    font-size: 0.72rem;
-  }
-}
-
-@media (max-width: 900px) {
-  .faizi-hero {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    text-align: center;
-  }
-
-  .faizi-hero__copy {
-    align-items: center;
-  }
-
-  .faizi-hero__tagline {
-    max-width: none;
-  }
-
-  .faizi-hero__visual {
-    order: -1;
-  }
-
-  .faizi-about-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .faizi-about-card--highlight {
-    grid-column: auto;
-  }
-
-  .faizi-project-block__header {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .faizi-project-block__cta {
-    align-self: stretch;
-    text-align: center;
-  }
-}
-
-@media (max-width: 768px) {
-  html {
-    scroll-padding-top: 4.25rem;
-  }
-
-  body {
-    font-size: 14px;
-  }
-
-  .faizi-nav-wrap {
-    top: max(0.5rem, env(safe-area-inset-top, 0.5rem));
-    width: calc(100% - 0.85rem);
-  }
-
-  .faizi-nav-wrap .pill-nav-container {
-    position: relative;
-    top: 0;
-    left: 0;
-  }
-
-  .faizi-nav-wrap .pill-nav {
-    --nav-h: 30px;
-    border-radius: 12px;
-    padding: 0.35rem 0.45rem;
-    gap: 0.4rem;
-    justify-content: space-between;
-  }
-
-  .faizi-nav-wrap .pill-logo {
-    width: 32px !important;
-    height: 32px !important;
-    min-width: 32px;
-    min-height: 32px;
-  }
-
-  .faizi-nav-wrap .mobile-menu-button {
-    width: 32px;
-    height: 32px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--border-subtle);
-    flex-shrink: 0;
-  }
-
-  .faizi-nav-wrap .hamburger-line {
-    background: var(--text);
-  }
-
-  .faizi-nav-wrap .mobile-menu-popover {
-    top: calc(100% + 0.35rem);
-    left: 0;
-    right: 0;
-    background: rgba(14, 14, 16, 0.96);
-    backdrop-filter: blur(18px);
-    border: 1px solid var(--border-subtle);
-    border-radius: 12px;
-    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
-  }
-
-  .faizi-nav-wrap .mobile-menu-popover .mobile-menu-link {
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--text);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    text-transform: none;
-    letter-spacing: 0;
-    border-radius: 8px;
-    padding: 0.65rem 0.85rem;
-    min-height: 38px;
-    display: flex;
-    align-items: center;
-  }
-
-  .faizi-nav-wrap .mobile-menu-popover .mobile-menu-link.is-active,
-  .faizi-nav-wrap .mobile-menu-popover .mobile-menu-link:hover {
-    background: rgba(255, 255, 255, 0.1);
-    color: var(--text);
-  }
-
-  .faizi-section {
-    width: calc(100% - 0.85rem);
-    padding: 1.85rem 0;
-  }
-
-  .faizi-section--hero {
-    min-height: auto;
-    padding-top: max(4.25rem, calc(env(safe-area-inset-top, 0px) + 3.75rem));
-    padding-bottom: 1.35rem;
-  }
-
-  .faizi-hero {
-    gap: 1rem;
-  }
-
-  .faizi-hero__copy {
-    gap: 0.65rem;
-    width: 100%;
-  }
-
-  .faizi-badge {
-    padding: 0.28rem 0.65rem;
-    font-size: 0.625rem;
-  }
-
-  .faizi-badge--status {
-    font-size: 0.68rem;
-    gap: 0.4rem;
-  }
-
-  .faizi-status-dot {
-    width: 6px;
-    height: 6px;
-  }
-
-  .faizi-hero__name {
-    font-size: clamp(1.75rem, 9vw, 2.35rem);
-  }
-
-  .faizi-hero__subtitle {
-    font-size: 0.875rem;
-    line-height: 1.3;
-  }
-
-  .faizi-hero__tagline {
-    font-size: 0.8125rem;
-    line-height: 1.55;
-    max-width: 100%;
-  }
-
-  .faizi-hero__actions {
-    width: 100%;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.65rem;
-    margin-top: 0.65rem;
-    padding: 0;
-  }
-
-  .faizi-hero__stats {
-    gap: 0.85rem 1.1rem;
-    margin-top: 0.85rem;
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .faizi-hero__stat {
-    min-width: 28%;
-    align-items: center;
-    text-align: center;
-  }
-
-  .faizi-hero__stat dt {
-    font-size: clamp(1.05rem, 4.5vw, 1.3rem);
-  }
-
-  .faizi-hero__stat dd {
-    font-size: 0.65rem;
-  }
-
-  .faizi-section-head {
-    margin-bottom: 1.35rem;
-  }
-
-  .faizi-section-label {
-    font-size: 0.6rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .faizi-section-title {
-    font-size: clamp(1.2rem, 5.5vw, 1.55rem);
-    margin-bottom: 0.65rem;
-  }
-
-  .faizi-section-desc {
-    font-size: 0.78rem;
-    line-height: 1.55;
-  }
-
-  .faizi-stats {
-    padding-top: 0.35rem;
-    padding-bottom: 1rem;
-  }
-
-  .faizi-stats__grid {
-    gap: 0.65rem;
-  }
-
-  .faizi-stat__value {
-    font-size: clamp(1.35rem, 5vw, 1.65rem);
-  }
-
-  .faizi-stat__label {
-    font-size: 0.7rem;
-    line-height: 1.35;
-  }
-
-  .faizi-card.card-spotlight.faizi-stat {
-    padding: 1rem;
-    border-radius: 10px;
-  }
-
-  .faizi-marquee {
-    margin: 0.35rem 0 1.35rem;
-    padding: 0.75rem 0;
-  }
-
-  .faizi-marquee__text {
-    font-size: clamp(0.95rem, 3.8vw, 1.2rem);
-  }
-
-  .faizi-about-grid {
-    gap: 0.65rem;
-  }
-
-  .faizi-about-card,
-  .faizi-card.card-spotlight.faizi-about-card {
-    padding: 0.95rem;
-  }
-
-  .faizi-about-card__title {
-    font-size: 0.875rem;
-    margin-bottom: 0.55rem;
-  }
-
-  .faizi-about-card p,
-  .faizi-about-list li {
-    font-size: 0.78rem;
-    line-height: 1.5;
-  }
-
-  .faizi-about-tags {
-    gap: 0.35rem;
-    margin-top: 0.65rem;
-  }
-
-  .faizi-about-tags span {
-    padding: 0.22rem 0.55rem;
-    font-size: 0.65rem;
-  }
-
-  .faizi-project-section {
-    padding-top: 1.5rem;
-    padding-bottom: 1.5rem;
-  }
-
-  .faizi-project-block,
-  .faizi-card.card-spotlight.faizi-project-block {
-    padding: 0.95rem;
-    border-radius: 10px;
-  }
-
-  .faizi-project-block__identity {
-    gap: 0.65rem;
-    min-width: 0;
-  }
-
-  .faizi-project-block__logo {
-    width: 38px;
-    height: 38px;
-  }
-
-  .faizi-project-block__role {
-    font-size: 0.65rem;
-  }
-
-  .faizi-project-block__name {
-    font-size: 1.05rem;
-    word-break: break-word;
-  }
-
-  .faizi-project-block__url {
-    font-size: 0.7rem;
-  }
-
-  .faizi-project-block__tagline {
-    font-size: 0.8125rem;
-  }
-
-  .faizi-project-block__desc,
-  .faizi-project-block__features li,
-  .faizi-project-block__contribution {
-    font-size: 0.75rem;
-    line-height: 1.5;
-  }
-
-  .faizi-project-block__cta,
-  .faizi-btn {
-    font-size: 0.75rem;
-    padding: 0.6rem 1rem;
-    min-height: 36px;
-  }
-
-  .faizi-footer {
-    padding: 1.15rem 0 max(1.5rem, env(safe-area-inset-bottom, 1.5rem));
-  }
-
-  .faizi-footer p {
-    font-size: 0.7rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .faizi-nav-wrap {
-    width: calc(100% - 0.65rem);
-  }
-
-  .faizi-hero__name {
-    font-size: 1.65rem;
-  }
-
-  .faizi-hero__subtitle {
-    font-size: 0.8125rem;
-  }
-
-  .faizi-hero__tagline {
-    font-size: 0.75rem;
-  }
-
-  .faizi-section-title {
-    font-size: 1.15rem;
-  }
-}
-
-/* ============================================================
-   Enhancements: scroll progress, grain, status pill, stats,
-   marquee, spotlight card overrides
-   ============================================================ */
-
-/* Scroll progress bar */
-.faizi-scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  z-index: 200;
-  pointer-events: none;
-  background: transparent;
-}
-
-.faizi-scroll-progress span {
-  display: block;
-  height: 100%;
-  width: 100%;
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.35), var(--text));
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
-  will-change: transform;
-}
-
-/* Film-grain overlay over the background */
-.faizi-bg__grain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Status pill with pulsing dot */
-.faizi-badge--status {
-  align-items: center;
-  gap: 0.55rem;
-  text-transform: none;
-  letter-spacing: 0.02em;
-  font-size: 0.78rem;
-  color: var(--accent-soft);
-  background: rgba(255, 255, 255, 0.04);
-  border-color: var(--border);
-}
-
-.faizi-status-dot {
-  position: relative;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55);
-  flex-shrink: 0;
-  animation: faizi-pulse 2.2s ease-out infinite;
-}
-
-@keyframes faizi-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5);
-  }
-  70% {
-    box-shadow: 0 0 0 7px rgba(74, 222, 128, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
-  }
-}
-
-/* Hero inline stats */
-.faizi-hero__stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  margin: 1.6rem 0 0;
-  padding: 0;
-}
-
-.faizi-hero__stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.faizi-hero__stat dt {
-  display: flex;
-  align-items: baseline;
-  gap: 0.05rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--text);
-  line-height: 1;
-}
-
-.faizi-hero__stat-value {
-  font-family: var(--font-display);
-  font-weight: 800;
-}
-
-.faizi-hero__stat dd {
-  margin: 0;
-  font-size: 0.78rem;
-  letter-spacing: 0.02em;
-  color: var(--muted);
-}
-
-/* Stats band */
-.faizi-stats {
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
-}
-
-.faizi-stats__grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-}
-
-.faizi-stats__item {
-  display: block;
-  height: 100%;
-}
-
-.faizi-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  height: 100%;
-  text-align: left;
-}
-
-.faizi-stat__value {
-  font-family: var(--font-display);
-  font-size: clamp(1.9rem, 4vw, 2.6rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--text);
-}
-
-.faizi-stat__label {
-  font-size: 0.82rem;
-  line-height: 1.45;
-  color: var(--muted);
-}
-
-/* Skills marquee */
+/* Marquee */
 .faizi-marquee {
-  margin: 1rem 0 2.5rem;
-  padding: 1.1rem 0;
+  margin: 0.5rem 0 1.5rem;
+  padding: 1.15rem 0;
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.012);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
 .faizi-marquee__text {
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 3.5vw, 2.1rem);
+  font-size: clamp(1.25rem, 3vw, 1.95rem);
   font-weight: 700;
-  letter-spacing: -0.01em;
-  color: rgba(250, 250, 250, 0.16);
+  letter-spacing: 0.02em;
+  color: rgba(244, 244, 245, 0.24);
 }
 
-/* SpotlightCard overrides — combined selector beats .card-spotlight */
-.faizi-card.card-spotlight {
-  border: 1px solid var(--border-subtle);
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-  transition: border-color 0.3s ease, transform 0.3s ease;
+/* Section Headings */
+.faizi-section-head {
+  margin-bottom: 2.35rem;
 }
 
-.faizi-card.card-spotlight:hover {
-  border-color: var(--border);
-  transform: translateY(-3px);
+.faizi-section-label {
+  display: block;
+  margin-bottom: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #67e8f9;
 }
 
-.faizi-card.card-spotlight.faizi-stat {
-  padding: 1.5rem;
-  border-radius: 12px;
+.faizi-section-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.2vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #ffffff;
 }
 
-.faizi-card.card-spotlight.faizi-about-card {
-  padding: 1.75rem;
-  border-radius: 12px;
+.faizi-serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: #c7d2fe;
 }
 
-.faizi-card.card-spotlight.faizi-about-card--highlight {
-  grid-column: 1 / -1;
-  background: rgba(24, 24, 27, 0.92);
-  border-color: var(--border);
+.faizi-section-desc {
+  margin: 0;
+  max-width: 39rem;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--muted);
 }
 
-.faizi-card.card-spotlight.faizi-project-block {
-  padding: 2rem;
-  border-radius: 14px;
+/* Contact Hub */
+.faizi-contact {
+  padding-bottom: 4rem;
 }
 
-.faizi-project-section--alt .faizi-card.card-spotlight.faizi-project-block {
-  background: rgba(20, 20, 24, 0.72);
+.faizi-contact-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 3rem 2rem;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(103, 232, 249, 0.1), transparent 70%),
+    rgba(11, 12, 19, 0.78);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.9);
 }
 
-@media (max-width: 900px) {
-  .faizi-stats__grid {
-    grid-template-columns: repeat(2, 1fr);
+.faizi-contact__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.faizi-contact__desc {
+  margin: 0 0 0.75rem;
+  max-width: 34rem;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* Footer */
+.faizi-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 1.75rem 0 max(2rem, env(safe-area-inset-bottom, 2rem));
+  background: rgba(5, 5, 8, 0.65);
+}
+
+.faizi-footer__inner {
+  width: min(1120px, calc(100% - 2.2rem));
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.faizi-footer__clock {
+  color: #d4d4d8;
+}
+
+.faizi-footer__top {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fafafa;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.faizi-footer__top:hover {
+  border-color: rgba(103, 232, 249, 0.5);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 960px) {
+  .faizi-hero {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    text-align: center;
+  }
+
+  .faizi-hero__copy {
+    align-items: center;
+  }
+
+  .faizi-hero__role-line,
+  .faizi-hero__actions {
+    justify-content: center;
+  }
+
+  .faizi-hero__visual {
+    order: -1;
   }
 
   .faizi-hero__stats {
+    width: 100%;
     justify-content: center;
-    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
+  .faizi-nav-wrap {
+    top: max(0.6rem, env(safe-area-inset-top, 0.6rem));
+    width: calc(100% - 1rem);
+  }
+
+  .faizi-section {
+    width: calc(100% - 1.25rem);
+    padding: 3rem 0;
+  }
+
+  .faizi-section--hero {
+    min-height: auto;
+    padding-top: 5.5rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .faizi-status-pill {
+    font-size: 0.58rem;
+    padding: 0.32rem 0.68rem;
+  }
+
+  .faizi-hero__tagline {
+    font-size: 0.92rem;
+  }
+
+  .faizi-hero__role-line {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .faizi-rotating-pill {
+    min-height: 2.25rem;
+    justify-content: center;
+  }
+
+  .faizi-hero__stats {
+    gap: 0.95rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .faizi-contact-panel {
+    padding: 2rem 1.15rem;
+    border-radius: 22px;
+  }
+
+  .faizi-footer__inner {
+    width: calc(100% - 1.25rem);
+    justify-content: center;
+    text-align: center;
   }
 }
 
 @media (max-width: 480px) {
-  .faizi-stats__grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 520px) {
-  .faizi-project-block__header {
-    gap: 0.75rem;
-  }
-
-  .faizi-project-block__cta {
+  .faizi-hero__actions {
     width: 100%;
+  }
+
+  .faizi-hero__actions .mag-btn {
+    flex: 1 1 auto;
   }
 }
 
@@ -1152,9 +523,5 @@ a {
 
   .faizi-status-dot {
     animation: none;
-  }
-
-  .faizi-card.card-spotlight:hover {
-    transform: none;
   }
 }

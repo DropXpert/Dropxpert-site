@@ -171,7 +171,52 @@
   color: var(--text, #fafafa);
 }
 
-/* Live status read-out (terminal vibe) */
+/* Live status read-out + CV button */
+.lnav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.lnav-resume-btn {
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(103, 232, 249, 0.34);
+  background: rgba(103, 232, 249, 0.12);
+  color: #ecfeff;
+  font-family: ui-monospace, 'SFMono-Regular', 'Menlo', monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+.lnav-resume-btn:hover {
+  background: rgba(103, 232, 249, 0.22);
+  border-color: rgba(103, 232, 249, 0.65);
+  transform: translateY(-1px);
+}
+
+.lnav-mobile__btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  border: 0;
+  font-family: var(--font-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ecfeff;
+  background: rgba(103, 232, 249, 0.1);
+  cursor: pointer;
+  text-align: left;
+}
+
 .lnav-status {
   display: flex;
   align-items: center;
